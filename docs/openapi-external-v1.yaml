@@ -71,8 +71,9 @@ info:
 
     The token is bound to the one company whose user approved it, and carries the `external_api` scope, the
     default. A partner application's token does not expire and comes without a refresh token. Revoke it with
-    `POST /oauth/revoke`. Approving the same application again issues a new token and revokes the previous
-    one.
+    `POST /oauth/revoke`. When the same user approves the same application again, a new token is issued and
+    every earlier token that user approved for the application is revoked. Tokens approved by other users
+    are not affected.
 
     Authorization server metadata is published at `https://api.rzilient.tech/.well-known/oauth-authorization-server`.
 
@@ -244,22 +245,10 @@ paths:
                   total: 7
                   pages: 1
                 clients:
-                - id: 9bc3a436-c5bb-4370-865e-bf9a87653711
-                  first_name: Stock
-                  last_name: Main Site
-                  email: stock-1127@romaguera-schulist10-a5d1.rzilient.invalid
-                  phone_number: ''
-                  role: employee
-                  address_street:
-                  onboarding_date:
-                  offboarding_date:
-                  active: true
-                  position: N/d
-                  site: Main Site
-                - id: 44eef0a1-aeba-43cc-9d3b-590c466a8100
+                - id: 6e44526d-b0e6-4950-897e-ca7e511900aa
                   first_name: Stock
                   last_name: Main
-                  email: stock-1126@romaguera-schulist10-a5d1.rzilient.invalid
+                  email: stock-10744@macgyverinc10-df4c.rzilient.invalid
                   phone_number: ''
                   role: employee
                   address_street:
@@ -268,22 +257,10 @@ paths:
                   active: true
                   position: N/d
                   site: Main
-                - id: e2593c48-6f1a-40d2-8929-5010e750f538
-                  first_name: Paul
-                  last_name: Orn
-                  email: john.doe_14_746c7cb3@entreprise.fr
-                  phone_number: "+34 545.954.5137"
-                  role: employee
-                  address_street: 7702 Loyd Mews
-                  onboarding_date:
-                  offboarding_date: '2030-05-02T00:00:00.000+02:00'
-                  active: true
-                  position: N/d
-                  site: Main Site
-                - id: 1a5358b5-1613-469e-9ed6-92a34f6e7890
+                - id: 7cc07fc8-cd9a-4770-8f10-281742e37d4a
                   first_name: Stock
                   last_name: Main Site
-                  email: stock-1128@romaguera-schulist10-a5d1.rzilient.invalid
+                  email: stock-10745@macgyverinc10-df4c.rzilient.invalid
                   phone_number: ''
                   role: employee
                   address_street:
@@ -292,37 +269,61 @@ paths:
                   active: true
                   position: N/d
                   site: Main Site
-                - id: 9127e5ff-50ca-4aa8-af08-7c7c3220448f
-                  first_name: Celine
-                  last_name: Swift
-                  email: john.doe_15_288f7d37@entreprise.fr
-                  phone_number: "+90 121.473.1120"
+                - id: 997c51e1-15d1-4ae5-bedb-c48cdab2f79e
+                  first_name: Ted
+                  last_name: O'Kon
+                  email: john.doe_14_3e7cd8e1@entreprise.fr
+                  phone_number: "+62 629 441 0026"
                   role: employee
-                  address_street: 605 Karri Orchard
+                  address_street: 2978 Major Rapid
+                  onboarding_date:
+                  offboarding_date: '2030-05-02T00:00:00.000+02:00'
+                  active: true
+                  position: N/d
+                  site: Main Site
+                - id: a60bb452-032b-4a37-a685-414226b90c63
+                  first_name: Stock
+                  last_name: Main Site
+                  email: stock-10746@macgyverinc10-df4c.rzilient.invalid
+                  phone_number: ''
+                  role: employee
+                  address_street:
                   onboarding_date:
                   offboarding_date:
                   active: true
                   position: N/d
                   site: Main Site
-                - id: e3508c8b-fd64-4ece-9ff7-a6d2036b2a7a
-                  first_name: Nikia
-                  last_name: Moen
-                  email: john.doe_16_39f4b046@entreprise.fr
-                  phone_number: "+62 (111) 747-0299"
+                - id: cf7926ad-14c8-4ff1-9846-f12f87edb2f3
+                  first_name: Dante
+                  last_name: Boyle
+                  email: john.doe_15_77e605c2@entreprise.fr
+                  phone_number: "+33 (574) 872-1490"
                   role: employee
-                  address_street: 75245 Gene River
+                  address_street: 265 Brekke Key
+                  onboarding_date:
+                  offboarding_date:
+                  active: true
+                  position: N/d
+                  site: Main Site
+                - id: 14b3ba4a-76dd-41a5-8e53-d49dc15dfad5
+                  first_name: Reatha
+                  last_name: Nienow
+                  email: john.doe_16_f6776fda@entreprise.fr
+                  phone_number: "+90 409-797-0868"
+                  role: employee
+                  address_street: 9013 Pfeffer Meadow
                   onboarding_date:
                   offboarding_date:
                   active: true
                   position: N/d
                   site:
-                - id: dd725b8d-7cb4-49d1-bf0b-67c87e65019e
-                  first_name: Noe
-                  last_name: Ullrich
-                  email: john.doe_17_0d1a4c39@entreprise.fr
-                  phone_number: "+84 844 553 4867"
+                - id: 95666219-7dee-4141-a11b-78788307d22d
+                  first_name: Carisa
+                  last_name: Stokes
+                  email: john.doe_17_6d76ec27@entreprise.fr
+                  phone_number: "+54 810 644 2158"
                   role: employee
-                  address_street: 291 Phoebe Parkways
+                  address_street: 63938 Rita Skyway
                   onboarding_date:
                   offboarding_date:
                   active: true
@@ -362,9 +363,6 @@ paths:
                       type: integer
                   required:
                   - email
-                  - first_name
-                  - last_name
-                  - area
               required:
               - client
             example:
@@ -394,16 +392,11 @@ paths:
                       type: string
                   required:
                   - email
-                  - first_name
-                  - last_name
-                  - role
-                  - phone_number
-                  - onboarding_date
               required:
               - client
             example:
               client:
-                email: new.employeeab386cd6@testcompany.test
+                email: new.employeebdfbac9a@testcompany.test
                 first_name: New
                 last_name: Employee
                 role: employee
@@ -440,7 +433,7 @@ paths:
                 - active
                 - position
               example:
-                id: 5562a2d4-3381-46cb-90e3-7a4e5a0f305a
+                id: 0f0f0f1b-11c1-4d7d-9eea-37e0c04fa904
                 email: retest@rzilient.club
                 first_name: Retest
                 last_name: Retest
@@ -530,10 +523,10 @@ paths:
                 - active
                 - position
               example:
-                id: e5b2a153-cab2-464a-b0a3-78ea67beb472
+                id: b8b8b617-e9fc-403f-b6de-a986f457a803
                 first_name: John
                 last_name: Doe
-                email: john.doe2735e06e@testcompany.test
+                email: john.doe5bdc39a2@testcompany.test
                 phone_number: ''
                 role: employee
                 address_street:
@@ -569,7 +562,7 @@ paths:
         required: true
         schema:
           type: string
-        example: ac095339-3fca-4726-a3d8-1181e0c150a4
+        example: fb610924-3c3c-4303-9fce-93fdcf4ca585
       requestBody:
         content:
           application/json:
@@ -591,17 +584,11 @@ paths:
                       nullable: true
                     role:
                       type: string
-                  required:
-                  - email
-                  - first_name
-                  - last_name
-                  - onboarding_date
-                  - offboarding_date
               required:
               - client
             example:
               client:
-                email: john.doe_14_746c7cb3@entreprise.fr
+                email: john.doe_14_3e7cd8e1@entreprise.fr
                 first_name: Retest
                 last_name: Retest
                 onboarding_date: 15/02/2024 00:00:00
@@ -620,8 +607,6 @@ paths:
                       type: string
                     userId:
                       type: string
-                  required:
-                  - first_name
               required:
               - client
             example:
@@ -688,7 +673,7 @@ paths:
         required: true
         schema:
           type: string
-        example: e2593c48-6f1a-40d2-8929-5010e750f538
+        example: 997c51e1-15d1-4ae5-bedb-c48cdab2f79e
       requestBody:
         content:
           application/json:
@@ -717,7 +702,7 @@ paths:
         required: true
         schema:
           type: string
-        example: 97ced21c-691c-4721-b8c5-6993122ec337
+        example: fe944f39-166d-45e6-8480-a26179fa3c18
       requestBody:
         content:
           application/json:
@@ -749,7 +734,7 @@ paths:
                 - error
               example:
                 status: system.standard.error
-                error: Couldn't find Client with 'id'="97ced21c-691c-4721-b8c5-6993122ec337"
+                error: Couldn't find Client with 'id'="fe944f39-166d-45e6-8480-a26179fa3c18"
                   [WHERE "clients"."company_id" = $1]
       description: Archives the employee, who can no longer sign in to _rzilient.
         Answers with an empty body.
@@ -764,7 +749,7 @@ paths:
         required: true
         schema:
           type: string
-        example: TELRZ06DB09C5EE
+        example: TELRZ27924D597E
       - name: x-rzilient-agent-hmac
         in: header
         required: true
@@ -877,7 +862,7 @@ paths:
         required: true
         schema:
           type: string
-        example: TELRZ1797BD411E
+        example: TELRZ0FD441360C
       - name: x-rzilient-agent-hmac
         in: header
         required: true
@@ -904,18 +889,12 @@ paths:
                           type: string
                         vendor:
                           type: string
-                      required:
-                      - product
-                      - vendor
                   - type: object
                     properties:
                       vendor:
                         type: string
                       model:
                         type: string
-                    required:
-                    - vendor
-                    - model
                 memory:
                   type: integer
                 storage:
@@ -933,12 +912,6 @@ paths:
                       type: string
                     version:
                       type: string
-                  required:
-                  - os
-                  - name
-                  - version
-                  - family
-                  - architecture
                 processor:
                   type: string
                 programs:
@@ -951,9 +924,6 @@ paths:
                           type: string
                         version:
                           type: string
-                      required:
-                      - name
-                      - version
                   - type: object
                     properties:
                       TV:
@@ -966,11 +936,6 @@ paths:
                         type: string
                       Excel:
                         type: string
-              required:
-              - processor
-              - graphics
-              - encryption
-              - programs
             example:
               encryption: true
               graphics:
@@ -1224,11 +1189,11 @@ paths:
                   total: 1
                   pages: 1
                 devices:
-                - id: f31c8efe-5c52-47bc-ad95-7a1b7a25db90
+                - id: 66ac394b-a3cb-4f9a-8702-3621409edf8f
                   brand: Apple
                   model: MacBook
                   category: Laptops
-                  serial_number: RO5f4178bb
+                  serial_number: RObd5d975a
                   imei:
                   telemetry: 'off'
                   device_name:
@@ -1248,7 +1213,7 @@ paths:
                   security:
                     encryption:
                   tags: []
-                  last_updated_at: '2026-12-01T16:59:31.684+01:00'
+                  last_updated_at: '2026-12-01T17:30:18.573+01:00'
                   assigned_to:
                     id: 0
                   incident:
@@ -1338,14 +1303,6 @@ paths:
                                 type: string
                               product:
                                 type: string
-                            required:
-                            - vendor
-                            - product
-                      required:
-                      - keyboard_layout
-                      - processor
-                      - memory
-                      - capacity
                     os:
                       type: object
                       properties:
@@ -1355,10 +1312,6 @@ paths:
                           type: string
                         name:
                           type: string
-                      required:
-                      - system
-                      - version
-                      - name
                     mdm:
                       type: object
                       properties:
@@ -1370,11 +1323,6 @@ paths:
                           type: boolean
                         provider:
                           type: string
-                      required:
-                      - id
-                      - status
-                      - online
-                      - provider
                     security:
                       type: object
                       properties:
@@ -1385,11 +1333,6 @@ paths:
                               type: string
                             encrypted:
                               type: boolean
-                          required:
-                          - method
-                          - encrypted
-                      required:
-                      - encryption
                     tags:
                       type: array
                       items:
@@ -1399,16 +1342,6 @@ paths:
                       properties:
                         id:
                           type: string
-                      required:
-                      - id
-                  required:
-                  - serial_number
-                  - brand
-                  - model
-                  - device_name
-                  - release_year
-                  - hardware
-                  - assigned_to
               required:
               - device
             example:
@@ -1451,7 +1384,7 @@ paths:
                 - etrete
                 - show_this
                 assigned_to:
-                  id: f2900287-acc3-461f-93e7-d75adc493f12
+                  id: 31823980-9216-4aba-99af-5a3257c1885d
           application/x-www-form-urlencoded:
             schema:
               type: object
@@ -1478,11 +1411,6 @@ paths:
                           type: string
                         keyboard_layout:
                           type: string
-                      required:
-                      - memory
-                      - capacity
-                      - processor
-                      - keyboard_layout
                     os:
                       type: object
                       properties:
@@ -1490,26 +1418,15 @@ paths:
                           type: string
                         version:
                           type: string
-                      required:
-                      - system
-                      - version
                     tags:
                       type: array
                       items:
                         type: string
-                  required:
-                  - serial_number
-                  - brand
-                  - model
-                  - category
-                  - hardware
-                  - os
-                  - tags
               required:
               - device
             example:
               device:
-                serial_number: NEWRZD7FC7DAA
+                serial_number: NEWRZ17D7A5D6
                 brand: Dell
                 model: Latitude 5540
                 category: Laptops
@@ -1546,7 +1463,7 @@ paths:
                 - id
                 - assigned_to
               example:
-                id: c97718df-6cbe-4840-930f-c19477b87d67
+                id: 901d282e-3a3f-46b6-a8ba-f65987c761f0
                 assigned_to:
                   id: 0
         '401':
@@ -1599,7 +1516,7 @@ paths:
         required: true
         schema:
           type: string
-        example: d929f853-6d62-42ed-b1ac-72a436622182
+        example: 305dab32-7258-418d-b846-ce902c7f5495
       responses:
         '200':
           description: OK.
@@ -1712,11 +1629,11 @@ paths:
                     - kind
                     - opened_at
               example:
-                id: 5d7b326c-ca53-43ac-b81b-3474ec02fdbf
+                id: 19c47a92-fc80-439d-ba1b-e274004db290
                 brand: Apple
                 model: MacBook Pro 14
                 category: Laptops
-                serial_number: TESTRZSPEC0A3AF9DD
+                serial_number: TESTRZSPECF065C9CF
                 imei:
                 telemetry: 'on'
                 device_name:
@@ -1739,9 +1656,9 @@ paths:
                 security:
                   encryption:
                 tags: []
-                last_updated_at: '2026-12-01T16:59:27.685+01:00'
+                last_updated_at: '2026-12-01T17:30:13.938+01:00'
                 assigned_to:
-                  id: 0f6e4fea-6114-447b-954f-9f8a05669ffe
+                  id: 81eda7cb-abfb-44a5-b498-a3ae5457b91f
                 incident:
         '401':
           description: No token, an unknown token, or a read-only token.
@@ -1773,7 +1690,7 @@ paths:
         required: true
         schema:
           type: string
-        example: e01736eb-fc81-444c-946f-2b582a745c2b
+        example: 8a36806f-59cf-4e13-bd01-973c938c63df
       requestBody:
         content:
           application/json:
@@ -1790,19 +1707,11 @@ paths:
                           type: string
                         online:
                           type: boolean
-                      required:
-                      - status
-                      - online
                     assigned_to:
                       type: object
                       properties:
                         id:
                           type: string
-                      required:
-                      - id
-                  required:
-                  - mdm
-                  - assigned_to
               required:
               - device
             example:
@@ -1811,7 +1720,7 @@ paths:
                   status: enrolled
                   online: true
                 assigned_to:
-                  id: 3a0593ea-8141-4cea-a8d1-d61db5fa2e9c
+                  id: 73492977-d1b1-467c-86e2-cfa8ee44ba9b
       responses:
         '204':
           description: Updated.
@@ -1826,7 +1735,7 @@ paths:
         required: true
         schema:
           type: string
-        example: 0a1b7f88-7c62-4614-801e-eab431c3808d
+        example: 5e851f66-5da1-4653-8c8f-ffbea4c10641
       requestBody:
         content:
           application/x-www-form-urlencoded:
@@ -1846,16 +1755,11 @@ paths:
                       type: array
                       items:
                         type: string
-                  required:
-                  - serial_number
-                  - brand
-                  - model
-                  - tags
               required:
               - device
             example:
               device:
-                serial_number: TESTRZSPEC3E0C7C44
+                serial_number: TESTRZSPECCD63F663
                 brand: Apple
                 model: MacBook Pro 14
                 tags:
@@ -1979,16 +1883,6 @@ paths:
                         type: boolean
                     required:
                     - type
-                    - category
-                    - brand
-                    - model
-                    - price
-                    - screen
-                    - memory
-                    - storage
-                    - stock
-                    - sku
-                    - available
               required:
               - inventory
             example:
@@ -2089,7 +1983,7 @@ paths:
         required: true
         schema:
           type: string
-        example: 6125f31c-d323-47a1-9fe9-ca514b7beba5
+        example: 3b430490-5f77-4885-a0cb-ad394c4b27a8
       requestBody:
         content:
           application/json:
@@ -2131,7 +2025,6 @@ paths:
                       type: boolean
                   required:
                   - type
-                  - available
               required:
               - inventory
             example:
@@ -2282,53 +2175,53 @@ paths:
                   pages: 1
                 notifications:
                 - actor:
-                    id: a2c18ef0-c2c5-4130-b9cc-30bb917fb191
-                    label: Mary
-                    key: provider.doe_211_7a5f33e6@provider.fr
+                    id: 394fcdd7-5cbd-4db6-9ed5-8f608f2f92a2
+                    label: Buddy
+                    key: provider.doe_211_f355b029@provider.fr
                   target:
                     type: Client
-                    id: '051288e4-5f24-4336-a428-85d69dd1679f'
+                    id: e4a119de-7658-498b-93d0-5658354f2cd7
                     label: Notif Manager
-                    key: notif.manager7f340ba3@testcompany.test
+                    key: notif.manager91f41599@testcompany.test
                     status: active
-                  id: 92634fad-269f-4709-98c6-bd94735fd1a5
+                  id: dfa84274-cd45-4e78-a429-d6d37c4e0957
                   event: parcel
                   action: update
-                  created_at: '2026-12-01T16:59:30.018+01:00'
+                  created_at: '2026-12-01T17:30:16.267+01:00'
                   read_at:
-                  humanized: Mary updates parcel Notif Manager (notif.manager7f340ba3@testcompany.test)
+                  humanized: Buddy updates parcel Notif Manager (notif.manager91f41599@testcompany.test)
                 - actor:
-                    id: a2c18ef0-c2c5-4130-b9cc-30bb917fb191
-                    label: Mary
-                    key: provider.doe_211_7a5f33e6@provider.fr
+                    id: 394fcdd7-5cbd-4db6-9ed5-8f608f2f92a2
+                    label: Buddy
+                    key: provider.doe_211_f355b029@provider.fr
                   target:
                     type: Client
-                    id: '051288e4-5f24-4336-a428-85d69dd1679f'
+                    id: e4a119de-7658-498b-93d0-5658354f2cd7
                     label: Notif Manager
-                    key: notif.manager7f340ba3@testcompany.test
+                    key: notif.manager91f41599@testcompany.test
                     status: active
-                  id: b8f457aa-b720-4a05-aa4b-50d19667a651
+                  id: 44474453-e992-40ad-bd2d-f125716b88a3
                   event: parcel
                   action: update
-                  created_at: '2026-12-01T16:59:30.017+01:00'
+                  created_at: '2026-12-01T17:30:16.266+01:00'
                   read_at:
-                  humanized: Mary updates parcel Notif Manager (notif.manager7f340ba3@testcompany.test)
+                  humanized: Buddy updates parcel Notif Manager (notif.manager91f41599@testcompany.test)
                 - actor:
-                    id: a2c18ef0-c2c5-4130-b9cc-30bb917fb191
-                    label: Mary
-                    key: provider.doe_211_7a5f33e6@provider.fr
+                    id: 394fcdd7-5cbd-4db6-9ed5-8f608f2f92a2
+                    label: Buddy
+                    key: provider.doe_211_f355b029@provider.fr
                   target:
                     type: Client
-                    id: '051288e4-5f24-4336-a428-85d69dd1679f'
+                    id: e4a119de-7658-498b-93d0-5658354f2cd7
                     label: Notif Manager
-                    key: notif.manager7f340ba3@testcompany.test
+                    key: notif.manager91f41599@testcompany.test
                     status: active
-                  id: 03a3a582-9bf2-42b6-9235-fa86a8731170
+                  id: 5368af26-3423-42f7-aa59-f2284db96898
                   event: parcel
                   action: update
-                  created_at: '2026-12-01T16:59:30.016+01:00'
+                  created_at: '2026-12-01T17:30:16.265+01:00'
                   read_at:
-                  humanized: Mary updates parcel Notif Manager (notif.manager7f340ba3@testcompany.test)
+                  humanized: Buddy updates parcel Notif Manager (notif.manager91f41599@testcompany.test)
         '401':
           description: No token, an unknown token, or a read-only token.
           content:
@@ -2436,8 +2329,6 @@ paths:
                           properties:
                             id:
                               type: string
-                            hmac_secret:
-                              type: string
                             first_name:
                               type: string
                             last_name:
@@ -2526,7 +2417,6 @@ paths:
                                 - scheduled_order_date
                           required:
                           - id
-                          - hmac_secret
                           - first_name
                           - last_name
                           - email
@@ -2565,8 +2455,6 @@ paths:
                           properties:
                             id:
                               type: string
-                            hmac_secret:
-                              type: string
                             first_name:
                               type: string
                             last_name:
@@ -2655,7 +2543,6 @@ paths:
                                 - scheduled_order_date
                           required:
                           - id
-                          - hmac_secret
                           - first_name
                           - last_name
                           - email
@@ -2725,31 +2612,30 @@ paths:
                   total: 1
                   pages: 1
                 orders:
-                - id: da9fb27c-3c5d-4cde-b54c-f0025fccbbdf
+                - id: 83fdced5-d78c-4285-ab6c-5ea784c5261a
                   order_type: purchase
                   step: 2
                   label: Test Order for Spec
                   total_amount: 1299
                   status: confirmed
-                  requested_delivery_date: '2026-12-11T16:59:31.483+01:00'
-                  scheduled_order_date: '2026-12-11T16:59:31.483+01:00'
+                  requested_delivery_date: '2026-12-11T17:30:18.349+01:00'
+                  scheduled_order_date: '2026-12-11T17:30:18.349+01:00'
                   notification: false
                   remove_account: false
                   remove_profile: false
                   contact_phone: "+34600000000"
-                  contact_email: order.managerb2988ad7@testcompany.test
+                  contact_email: order.manager173fd55f@testcompany.test
                   billing_type: buy
                   installation_needed: false
                   comment: RSpec test order
-                  created_at: '2026-12-01T16:59:31.484+01:00'
+                  created_at: '2026-12-01T17:30:18.352+01:00'
                   parcel:
                   delivery_address: Carrer Test 1, Barcelona
                   recipient:
-                    id: 1da5cd73-0b88-48b9-a038-0a6fef200919
-                    hmac_secret: ec3013a143c71df339d5827e9140ca26ced557cc15344aa5b94fc8ade817810a
+                    id: 9888faf1-bad8-42af-a8d3-26b0c410aff3
                     first_name: Order
                     last_name: Manager
-                    email: order.managerb2988ad7@testcompany.test
+                    email: order.manager173fd55f@testcompany.test
                     phone_number: ''
                     role: manager
                     title:
@@ -2757,13 +2643,13 @@ paths:
                     address_street:
                     stock_account: false
                     system_managed: false
-                    site_id: 5d07a96c-14df-43ec-b0e3-758795330c51
+                    site_id: d48d84d8-cdbf-40a2-a159-c69c18b1dd73
                     onboarding_date:
                     offboarding_date:
                     secondary_email:
                     welcome_email:
                     profile: {}
-                    created_at: '2026-12-01T16:59:31.483+01:00'
+                    created_at: '2026-12-01T17:30:18.347+01:00'
                     last_sign_in_at:
                     status: active
                     active: true
@@ -2780,16 +2666,15 @@ paths:
                     area: 0
                     position: N/d
                     orders:
-                    - id: da9fb27c-3c5d-4cde-b54c-f0025fccbbdf
+                    - id: 83fdced5-d78c-4285-ab6c-5ea784c5261a
                       order_type: purchase
                       status: confirmed
-                      scheduled_order_date: '2026-12-11T16:59:31.483+01:00'
+                      scheduled_order_date: '2026-12-11T17:30:18.349+01:00'
                   client:
-                    id: 1da5cd73-0b88-48b9-a038-0a6fef200919
-                    hmac_secret: ec3013a143c71df339d5827e9140ca26ced557cc15344aa5b94fc8ade817810a
+                    id: 9888faf1-bad8-42af-a8d3-26b0c410aff3
                     first_name: Order
                     last_name: Manager
-                    email: order.managerb2988ad7@testcompany.test
+                    email: order.manager173fd55f@testcompany.test
                     phone_number: ''
                     role: manager
                     title:
@@ -2797,13 +2682,13 @@ paths:
                     address_street:
                     stock_account: false
                     system_managed: false
-                    site_id: 5d07a96c-14df-43ec-b0e3-758795330c51
+                    site_id: d48d84d8-cdbf-40a2-a159-c69c18b1dd73
                     onboarding_date:
                     offboarding_date:
                     secondary_email:
                     welcome_email:
                     profile: {}
-                    created_at: '2026-12-01T16:59:31.483+01:00'
+                    created_at: '2026-12-01T17:30:18.347+01:00'
                     last_sign_in_at:
                     status: active
                     active: true
@@ -2820,10 +2705,10 @@ paths:
                     area: 0
                     position: N/d
                     orders:
-                    - id: da9fb27c-3c5d-4cde-b54c-f0025fccbbdf
+                    - id: 83fdced5-d78c-4285-ab6c-5ea784c5261a
                       order_type: purchase
                       status: confirmed
-                      scheduled_order_date: '2026-12-11T16:59:31.483+01:00'
+                      scheduled_order_date: '2026-12-11T17:30:18.349+01:00'
                   order_items_attributes: []
       description: 'Lists your company''s orders, newest first. Paginated: the response
         carries `meta` and `orders`.'
@@ -2890,8 +2775,6 @@ paths:
                     properties:
                       id:
                         type: string
-                      hmac_secret:
-                        type: string
                       first_name:
                         type: string
                       last_name:
@@ -2980,7 +2863,6 @@ paths:
                           - scheduled_order_date
                     required:
                     - id
-                    - hmac_secret
                     - first_name
                     - last_name
                     - email
@@ -3019,8 +2901,6 @@ paths:
                     properties:
                       id:
                         type: string
-                      hmac_secret:
-                        type: string
                       first_name:
                         type: string
                       last_name:
@@ -3109,7 +2989,6 @@ paths:
                           - scheduled_order_date
                     required:
                     - id
-                    - hmac_secret
                     - first_name
                     - last_name
                     - email
@@ -3170,31 +3049,30 @@ paths:
                 - client
                 - order_items_attributes
               example:
-                id: 112f6abb-bf54-4823-aa80-d656ff94e856
+                id: 4926d158-0ac9-4eeb-a97a-1b87f1252d89
                 order_type: purchase
                 step: 2
                 label: Test Order for Spec
                 total_amount: 1299
                 status: confirmed
-                requested_delivery_date: '2026-12-11T16:59:31.531+01:00'
-                scheduled_order_date: '2026-12-11T16:59:31.531+01:00'
+                requested_delivery_date: '2026-12-11T17:30:18.418+01:00'
+                scheduled_order_date: '2026-12-11T17:30:18.418+01:00'
                 notification: false
                 remove_account: false
                 remove_profile: false
                 contact_phone: "+34600000000"
-                contact_email: order.managerf5fcd14a@testcompany.test
+                contact_email: order.manager47e37be6@testcompany.test
                 billing_type: buy
                 installation_needed: false
                 comment: RSpec test order
-                created_at: '2026-12-01T16:59:31.532+01:00'
+                created_at: '2026-12-01T17:30:18.419+01:00'
                 parcel:
                 delivery_address: Carrer Test 1, Barcelona
                 recipient:
-                  id: 520ce187-ffd6-45b9-aa06-72f3c8939d33
-                  hmac_secret: da0f6666b12ea97a0a70e3726873a27d24280b1e88e74961b6bd73e092e6fb8e
+                  id: 8cd0fcfd-6a3e-477f-8e19-b382d8ae46c1
                   first_name: Order
                   last_name: Manager
-                  email: order.managerf5fcd14a@testcompany.test
+                  email: order.manager47e37be6@testcompany.test
                   phone_number: ''
                   role: manager
                   title:
@@ -3202,13 +3080,13 @@ paths:
                   address_street:
                   stock_account: false
                   system_managed: false
-                  site_id: b2589b09-e963-4bb7-a5e6-79e7f2f218c8
+                  site_id: ccf8820a-279a-4616-9683-a601c1669d0e
                   onboarding_date:
                   offboarding_date:
                   secondary_email:
                   welcome_email:
                   profile: {}
-                  created_at: '2026-12-01T16:59:31.530+01:00'
+                  created_at: '2026-12-01T17:30:18.417+01:00'
                   last_sign_in_at:
                   status: active
                   active: true
@@ -3225,16 +3103,15 @@ paths:
                   area: 0
                   position: N/d
                   orders:
-                  - id: 112f6abb-bf54-4823-aa80-d656ff94e856
+                  - id: 4926d158-0ac9-4eeb-a97a-1b87f1252d89
                     order_type: purchase
                     status: confirmed
-                    scheduled_order_date: '2026-12-11T16:59:31.531+01:00'
+                    scheduled_order_date: '2026-12-11T17:30:18.418+01:00'
                 client:
-                  id: 520ce187-ffd6-45b9-aa06-72f3c8939d33
-                  hmac_secret: da0f6666b12ea97a0a70e3726873a27d24280b1e88e74961b6bd73e092e6fb8e
+                  id: 8cd0fcfd-6a3e-477f-8e19-b382d8ae46c1
                   first_name: Order
                   last_name: Manager
-                  email: order.managerf5fcd14a@testcompany.test
+                  email: order.manager47e37be6@testcompany.test
                   phone_number: ''
                   role: manager
                   title:
@@ -3242,13 +3119,13 @@ paths:
                   address_street:
                   stock_account: false
                   system_managed: false
-                  site_id: b2589b09-e963-4bb7-a5e6-79e7f2f218c8
+                  site_id: ccf8820a-279a-4616-9683-a601c1669d0e
                   onboarding_date:
                   offboarding_date:
                   secondary_email:
                   welcome_email:
                   profile: {}
-                  created_at: '2026-12-01T16:59:31.530+01:00'
+                  created_at: '2026-12-01T17:30:18.417+01:00'
                   last_sign_in_at:
                   status: active
                   active: true
@@ -3265,10 +3142,10 @@ paths:
                   area: 0
                   position: N/d
                   orders:
-                  - id: 112f6abb-bf54-4823-aa80-d656ff94e856
+                  - id: 4926d158-0ac9-4eeb-a97a-1b87f1252d89
                     order_type: purchase
                     status: confirmed
-                    scheduled_order_date: '2026-12-11T16:59:31.531+01:00'
+                    scheduled_order_date: '2026-12-11T17:30:18.418+01:00'
                 order_items_attributes: []
         '404':
           description: Not found for your company.
@@ -3301,7 +3178,7 @@ paths:
         required: true
         schema:
           type: string
-        example: 892eb0af-1f1c-471a-89d7-8d77d01bacb5
+        example: 383279f2-8ff4-4e70-a1e0-b218a254248b
       requestBody:
         content:
           application/json:
@@ -3360,8 +3237,6 @@ paths:
                     properties:
                       id:
                         type: string
-                      hmac_secret:
-                        type: string
                       first_name:
                         type: string
                       last_name:
@@ -3455,7 +3330,6 @@ paths:
                           - scheduled_order_date
                     required:
                     - id
-                    - hmac_secret
                     - first_name
                     - last_name
                     - email
@@ -3494,8 +3368,6 @@ paths:
                     properties:
                       id:
                         type: string
-                      hmac_secret:
-                        type: string
                       first_name:
                         type: string
                       last_name:
@@ -3588,7 +3460,6 @@ paths:
                           - scheduled_order_date
                     required:
                     - id
-                    - hmac_secret
                     - first_name
                     - last_name
                     - email
@@ -3886,14 +3757,14 @@ paths:
                 - client
                 - order_items_attributes
               example:
-                id: 892eb0af-1f1c-471a-89d7-8d77d01bacb5
+                id: 383279f2-8ff4-4e70-a1e0-b218a254248b
                 order_type: assignment
                 step:
-                label: '011362118'
-                total_amount: 922
+                label: '162822605'
+                total_amount: 584
                 status: approved
-                requested_delivery_date: '2026-12-03T16:59:16.853+01:00'
-                scheduled_order_date: '2026-12-03T16:59:16.853+01:00'
+                requested_delivery_date: '2026-12-03T17:30:03.211+01:00'
+                scheduled_order_date: '2026-12-03T17:30:03.211+01:00'
                 notification: false
                 remove_account: false
                 remove_profile: false
@@ -3902,20 +3773,19 @@ paths:
                 billing_type: buy
                 installation_needed:
                 comment:
-                created_at: '2026-12-01T16:59:16.855+01:00'
+                created_at: '2026-12-01T17:30:03.212+01:00'
                 parcel:
                 delivery_address:
                 recipient:
-                  id: 1d474dbc-7b9f-4046-8b53-90b7bd17b6be
-                  hmac_secret: 88c2550805c13b57a1dca180aa9eeea5059b9ba7e130d1e66ef1779af08bfc91
-                  first_name: Millard
-                  last_name: Greenfelder
-                  email: john.doe_21_b0d991fd@entreprise.fr
-                  phone_number: "+81 (829) 569-2045"
+                  id: 8b8bcc25-682e-4237-b835-ca42dac3ebe2
+                  first_name: Kenny
+                  last_name: Kris
+                  email: john.doe_21_9ed9163c@entreprise.fr
+                  phone_number: "+82 886-870-8388"
                   role: employee
                   title:
-                  budget: 3
-                  address_street: 18601 Reinger Coves
+                  budget: 72
+                  address_street: 746 Edmundo Cove
                   stock_account: false
                   system_managed: false
                   site_id:
@@ -3924,7 +3794,7 @@ paths:
                   secondary_email:
                   welcome_email:
                   profile: {}
-                  created_at: '2026-12-01T16:59:16.083+01:00'
+                  created_at: '2026-12-01T17:30:02.566+01:00'
                   last_sign_in_at:
                   status: inactive
                   active: true
@@ -3939,28 +3809,27 @@ paths:
                   show_price: true
                   show_purchase: true
                   is_onboarded: false
-                  area: 6
+                  area: 5
                   position: N/d
                   orders:
-                  - id: 6beb6124-2a3e-446d-9293-12c8c77bd565
+                  - id: 32d614f6-456a-47b5-875e-f5a17bdf325e
                     order_type: assignment
                     status: confirmed
                     scheduled_order_date:
-                  - id: 892eb0af-1f1c-471a-89d7-8d77d01bacb5
+                  - id: 383279f2-8ff4-4e70-a1e0-b218a254248b
                     order_type: assignment
                     status: approved
-                    scheduled_order_date: '2026-12-03T16:59:16.853+01:00'
+                    scheduled_order_date: '2026-12-03T17:30:03.211+01:00'
                 client:
-                  id: 12c63ef2-bb92-4a4e-bb80-52d1239f7e73
-                  hmac_secret: ae0cff98bed7dfd88636c205400f0e922258211a07bace519ac72a7e7094a653
-                  first_name: Willie
-                  last_name: Yundt
-                  email: john.doe_20_42d53256@entreprise.fr
-                  phone_number: "+86 665-105-7908"
+                  id: 781d0010-fb74-4431-b7cf-d4e98bea9267
+                  first_name: Lilla
+                  last_name: Upton
+                  email: john.doe_20_2dec6a27@entreprise.fr
+                  phone_number: "+7 822 662 5199"
                   role: manager
                   title:
-                  budget: 4
-                  address_street: 6739 Tyler Terrace
+                  budget: 17
+                  address_street: 65643 Crona Squares
                   stock_account: false
                   system_managed: false
                   site_id:
@@ -3969,7 +3838,7 @@ paths:
                   secondary_email:
                   welcome_email:
                   profile: {}
-                  created_at: '2026-12-01T16:59:16.073+01:00'
+                  created_at: '2026-12-01T17:30:02.557+01:00'
                   last_sign_in_at:
                   status: inactive
                   active: true
@@ -3984,54 +3853,54 @@ paths:
                   show_price: true
                   show_purchase: true
                   is_onboarded: false
-                  area: 7
+                  area: 2
                   position: N/d
                   orders:
-                  - id: be6f3199-50aa-444c-9a58-58796ef7acce
+                  - id: 6ef943d7-6c80-42a9-8c87-d62860ee2217
                     order_type: purchase
                     status: confirmed
                     scheduled_order_date:
                 order_items_attributes:
-                - id: 7883401a-a992-413b-888e-8381de375951
-                  label: '129694360'
+                - id: 635def4d-3848-4903-af7d-5afded4c76a9
+                  label: '546105479'
                   specs:
                   keyboard_layout:
                   screen:
                   memory:
                   storage:
                   subscription:
-                  unit_price: 461
+                  unit_price: 292
                   quantity: 2
                   orderable:
-                    id: e04122f4-5451-4b90-a494-ec53f0c9df81
+                    id: 7345364d-c6df-4c4d-aacb-a9ec4fe7291a
                     available: true
-                    brand: Feest-Zboncak
-                    carbon_savings_score: 367
+                    brand: Auer, Huels and Schumm
+                    carbon_savings_score: 260
                     category: Laptops
                     cpu_gen:
-                    created_at: '2026-12-01T16:59:17.004+01:00'
+                    created_at: '2026-12-01T17:30:03.372+01:00'
                     description:
                     for_subscription: true
                     gnu_linux: false
-                    grade: A
+                    grade: NEW
                     graphics:
                     keyboard_layout:
                     memory:
-                    model: Linux, Ubuntu Desktop 18.04
+                    model: Plan 9, Plan 9 Fourth Edition
                     owner_id:
                     part_number:
-                    price: 33002
+                    price: 66184
                     processor:
-                    provider_id: 5e30c7d2-59ee-4845-aa5b-0cf79df93e37
+                    provider_id: cbc7c79e-9512-4d1f-bc10-45fd173c6c5b
                     release_year:
                     resolution:
                     screen:
-                    sku: VgeKL7ikKE
+                    sku: CBlEWkNoEj
                     source: provider
                     stock: 10
                     storage:
                     storage_type:
-                    updated_at: '2026-12-01T16:59:17.005+01:00'
+                    updated_at: '2026-12-01T17:30:03.373+01:00'
                     webcam: true
                   orderable_type: Computer
                   deposition:
@@ -4039,11 +3908,11 @@ paths:
                   destination_site_id:
                   purpose: none
                   incident:
-                  price: 33002
+                  price: 66184
                   description: ''
                   pictures:
                   - filename: test.jpg
-                    url: https://rzilient-pictures.s3.eu-west-3.amazonaws.com/tpnwsbm7abpzmkb1hghc4y7ur79n
+                    url: https://rzilient-pictures.s3.eu-west-3.amazonaws.com/2m6ytcb34em41zztlc955hamj0u4
       description: |
         For suppliers connected to _rzilient by webhook. Not callable with a bearer token.
 
@@ -4062,7 +3931,7 @@ paths:
         required: true
         schema:
           type: string
-        example: ce87fe4e-7e1b-4c5f-a3f2-ce56b6112627
+        example: d53bb0b1-e05c-41f2-adf2-111523c27cd4
       responses:
         '200':
           description: Cancelled.
@@ -4083,7 +3952,7 @@ paths:
         required: true
         schema:
           type: string
-        example: c6978504-7b9b-4b0b-8058-13fc53ae71c2
+        example: 8cfcfb6c-1f1a-4437-9a89-aed8d742ff1b
       requestBody:
         content:
           application/json:
@@ -4103,9 +3972,6 @@ paths:
                       type: string
                   required:
                   - status
-                  - url
-                  - number
-                  - carrier
               required:
               - tracking
             example:
@@ -4251,31 +4117,31 @@ paths:
                   - updated_at
                   - read_only
               example:
-              - id: 0dc75881-9581-4e8e-9472-a4e630dd5223
-                bearer_id: 5e4e8daf-0ce9-4978-84b1-0a03cda2d291
+              - id: 3237ff2c-b05e-4759-9d12-7886a8bc52e6
+                bearer_id: 2f665eec-b2f8-480e-981a-4769e71cb6d7
                 bearer_type: Provider
-                created_at: '2026-12-01T16:59:26.422+01:00'
-                current_request_ip: 127.0.0.1
-                last_request_at: '2026-12-01T16:59:26.433+01:00'
-                name: TestProvider Reynolds, Mosciski and Predovic 39-3ac5
-                referable_id: 59318845-e775-4233-bfd1-be4201bceaff
-                referable_type: Company
-                request_count: 1
-                token_digest: 47edeef6ea53e1cd92361e387959dec4f1061e0674ecc5173dbc1e615a2bb8dd
-                updated_at: '2026-12-01T16:59:26.433+01:00'
-                read_only: false
-              - id: fc148a41-f005-4795-9a7a-13728b71b072
-                bearer_id: 5e4e8daf-0ce9-4978-84b1-0a03cda2d291
-                bearer_type: Provider
-                created_at: '2026-12-01T16:59:26.429+01:00'
+                created_at: '2026-12-01T17:30:12.755+01:00'
                 current_request_ip:
                 last_request_at:
                 name: Second token
-                referable_id: 59318845-e775-4233-bfd1-be4201bceaff
+                referable_id: ebdb82e2-0630-45bf-bf55-3cc594638fa3
                 referable_type: Company
                 request_count: 0
-                token_digest: c73af9c41ff19e89830630b271ff4c1b0c8787c1c8e2cc70a94984157e9b97c2
-                updated_at: '2026-12-01T16:59:26.429+01:00'
+                token_digest: a3392387c389cbe07ca4cdb67839ca06a07278d0f7b82ebd300ea5fc0b83aeeb
+                updated_at: '2026-12-01T17:30:12.755+01:00'
+                read_only: false
+              - id: 9f4b786e-8d65-4687-b4ef-5a1f41c1c367
+                bearer_id: 2f665eec-b2f8-480e-981a-4769e71cb6d7
+                bearer_type: Provider
+                created_at: '2026-12-01T17:30:12.750+01:00'
+                current_request_ip: 127.0.0.1
+                last_request_at: '2026-12-01T17:30:12.759+01:00'
+                name: TestProvider Flatley and Sons 39-aa31
+                referable_id: ebdb82e2-0630-45bf-bf55-3cc594638fa3
+                referable_type: Company
+                request_count: 1
+                token_digest: 600bf4fbc62cdb20377bee411d50bc11b5f64529dbd3d7c07c423009d1109ab8
+                updated_at: '2026-12-01T17:30:12.760+01:00'
                 read_only: false
       description: Lists the API keys issued by the owner of the token used for this
         request. Token values are never returned; `token_digest` is an HMAC-SHA256
@@ -4291,7 +4157,7 @@ paths:
         required: true
         schema:
           type: string
-        example: c2c3b089-47a1-4144-a34d-e181f550a09b
+        example: 83c7ab70-e415-434f-9ca1-5560f56eab54
       responses:
         '200':
           description: The key is revoked.
