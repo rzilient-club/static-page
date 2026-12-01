@@ -198,10 +198,10 @@ paths:
                   total: 7
                   pages: 1
                 clients:
-                - id: b3b37fe7-5d61-441c-b3fb-b57615caea4d
+                - id: 8a532b24-6d24-43f7-8bf0-d61d85055040
                   first_name: Stock
                   last_name: Main
-                  email: stock-16472@kuphaldanielandfeeney10-ed5a.rzilient.invalid
+                  email: stock-21908@marquardtkuhlmananddenesik10-1355.rzilient.invalid
                   phone_number: ''
                   role: employee
                   address_street:
@@ -210,10 +210,10 @@ paths:
                   active: true
                   position: N/d
                   site: Main
-                - id: 0d361a89-7346-4413-8f07-20ce71064928
+                - id: eaefb780-ff6b-4c5e-b98d-c014fb133e9a
                   first_name: Stock
                   last_name: Main Site
-                  email: stock-16473@kuphaldanielandfeeney10-ed5a.rzilient.invalid
+                  email: stock-21909@marquardtkuhlmananddenesik10-1355.rzilient.invalid
                   phone_number: ''
                   role: employee
                   address_street:
@@ -222,22 +222,22 @@ paths:
                   active: true
                   position: N/d
                   site: Main Site
-                - id: 8bdbf033-2153-4983-a6db-a5bd4fada5c7
-                  first_name: Ouida
-                  last_name: Berge
-                  email: john.doe_14_37415be5@entreprise.fr
-                  phone_number: "+852 816-364-1832"
+                - id: 553b4bd4-6a64-4f5d-a50b-8be37992b269
+                  first_name: Emanuel
+                  last_name: Hoeger
+                  email: john.doe_14_6378e427@entreprise.fr
+                  phone_number: "+91 369.697.2831"
                   role: employee
-                  address_street: 6228 Delois Prairie
+                  address_street: 534 Aufderhar Locks
                   onboarding_date:
                   offboarding_date: '2030-05-02T00:00:00.000+02:00'
                   active: true
                   position: N/d
                   site: Main Site
-                - id: 6e3a9b7f-f8bf-4f02-9240-e6364fff087e
+                - id: 05a83dba-f16a-44cf-aa7a-e1923fc41faf
                   first_name: Stock
                   last_name: Main Site
-                  email: stock-16474@kuphaldanielandfeeney10-ed5a.rzilient.invalid
+                  email: stock-21910@marquardtkuhlmananddenesik10-1355.rzilient.invalid
                   phone_number: ''
                   role: employee
                   address_street:
@@ -246,37 +246,37 @@ paths:
                   active: true
                   position: N/d
                   site: Main Site
-                - id: 54ece758-d19a-4b2e-a191-3929bf925148
-                  first_name: Cornelius
-                  last_name: Dickinson
-                  email: john.doe_15_ffd61ee0@entreprise.fr
-                  phone_number: "+81 854 573 9332"
+                - id: 5e2dc4ea-a258-4d4c-b3b1-7fb7c330ed19
+                  first_name: Elinor
+                  last_name: Jaskolski
+                  email: john.doe_15_04d6640e@entreprise.fr
+                  phone_number: "+66 195 232 3339"
                   role: employee
-                  address_street: 718 Sawayn Fields
+                  address_street: 52689 Alecia Gateway
                   onboarding_date:
                   offboarding_date:
                   active: true
                   position: N/d
                   site: Main Site
-                - id: 2081d60f-4a98-4017-8fa5-2b353f6bcf1d
-                  first_name: Wendy
-                  last_name: Hansen
-                  email: john.doe_16_56e373a3@entreprise.fr
-                  phone_number: "+55 969 060 3592"
+                - id: ce680bb3-778a-4bb4-83ed-a4d620d4c5dc
+                  first_name: Son
+                  last_name: Kertzmann
+                  email: john.doe_16_563a1037@entreprise.fr
+                  phone_number: "+33 845-847-4001"
                   role: employee
-                  address_street: 40375 Raynor Brook
+                  address_street: 230 Brekke Hills
                   onboarding_date:
                   offboarding_date:
                   active: true
                   position: N/d
                   site:
-                - id: bbf01d9b-ca21-439f-b2a2-ed5d4608031b
-                  first_name: Hollis
-                  last_name: Keeling
-                  email: john.doe_17_717994aa@entreprise.fr
-                  phone_number: "+65 994-700-2309"
+                - id: 6e2a39d1-ed2c-4c85-824c-cca9654a335b
+                  first_name: Marcelo
+                  last_name: Bins
+                  email: john.doe_17_efb654c9@entreprise.fr
+                  phone_number: "+41 492.704.3154"
                   role: employee
-                  address_street: 4149 Willia Trail
+                  address_street: 1630 Cristie Parks
                   onboarding_date:
                   offboarding_date:
                   active: true
@@ -331,7 +331,7 @@ paths:
               "$ref": "#/components/schemas/ClientCreateRequest"
             example:
               client:
-                email: new.employeeae04dfb6@testcompany.test
+                email: new.employee87a8a13b@testcompany.test
                 first_name: New
                 last_name: Employee
                 role: employee
@@ -345,7 +345,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ClientCreated"
               example:
-                id: 7fb40f68-b8d9-4225-909f-93e4c1fb0b8b
+                id: 65a11919-096b-4bba-9eaf-9df0d901919e
                 email: retest@rzilient.club
                 first_name: Retest
                 last_name: Retest
@@ -385,9 +385,19 @@ paths:
       tags:
       - Employees
       responses:
+        '400':
+          description: 'The `clients` file is missing: `missing.parameter.clients`.'
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Error"
+              example:
+                status: system.request.error
+                error: missing.parameter.clients
         '422':
-          description: 'Every request today. Body: `{"status": "system.api.error",
-            "message": "..."}`.'
+          description: 'Every request that carries the file, today: `system.api.error`
+            JSON for the file alone, an empty body when a `client` parameter is sent
+            too.'
           content:
             application/json:
               schema:
@@ -399,10 +409,16 @@ paths:
         Meant to accept a CSV file of employees and queue an import job (`UploadClientJob`) for the credential's
         integration, which needs a matching importer.
 
-        **It does not work today: every request answers `422` and nothing is imported.** The action requires a
-        `client` parameter an upload does not carry, and checks a property of the credential's owner that no
-        owner has. Create employees one by one with `POST /api/external/v1/clients` instead. Rate limit: 10
-        requests per minute.
+        **It does not work today: no request reaches the import, and nothing is imported.**
+
+        - Without the `clients` file: `400` with `{"status": "system.request.error", "error": "missing.parameter.clients"}`.
+        - With the file alone, as documented below: `422` with `{"status": "system.api.error", "message": "..."}`,
+          because the action also requires a `client` parameter.
+        - With a `client` parameter sent as well: `422` with an empty body, because the credential is not
+          recognised as an integration allowed to upload.
+
+        Create employees one by one with `POST /api/external/v1/clients` instead. Rate limit: 10 requests per
+        minute.
       requestBody:
         required: true
         content:
@@ -438,10 +454,10 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ClientDetails"
               example:
-                id: 2ffe3cb3-ec14-4918-b28c-3b43193f21e4
+                id: fb5c8b2b-1342-4427-8721-3daf033b0e87
                 first_name: John
                 last_name: Doe
-                email: john.doea78470db@testcompany.test
+                email: john.doe0fc0cd09@testcompany.test
                 phone_number: ''
                 role: employee
                 address_street:
@@ -471,7 +487,7 @@ paths:
         schema:
           type: string
           format: uuid
-        example: a16d099b-ad2c-4c5e-9e5c-898d5a1ba505
+        example: 7a176a50-279a-41c8-9d57-b00e98f1aaca
         description: The employee's id.
       requestBody:
         content:
@@ -480,7 +496,7 @@ paths:
               "$ref": "#/components/schemas/ClientUpdateRequest"
             example:
               client:
-                email: john.doe_14_37415be5@entreprise.fr
+                email: john.doe_14_6378e427@entreprise.fr
                 first_name: Retest
                 last_name: Retest
                 onboarding_date: 15/02/2024 00:00:00
@@ -547,7 +563,7 @@ paths:
         schema:
           type: string
           format: uuid
-        example: 8bdbf033-2153-4983-a6db-a5bd4fada5c7
+        example: 553b4bd4-6a64-4f5d-a50b-8be37992b269
         description: The employee's id.
       requestBody:
         content:
@@ -578,7 +594,7 @@ paths:
         schema:
           type: string
           format: uuid
-        example: eff82bd2-8fad-4034-b0a8-8f05c4f1ec6f
+        example: e4cdf3b6-0bd3-468a-9466-7c438bd9fd02
         description: The employee's id.
       requestBody:
         content:
@@ -603,7 +619,7 @@ paths:
                 "$ref": "#/components/schemas/Error"
               example:
                 status: system.standard.error
-                error: Couldn't find Client with 'id'="eff82bd2-8fad-4034-b0a8-8f05c4f1ec6f"
+                error: Couldn't find Client with 'id'="e4cdf3b6-0bd3-468a-9466-7c438bd9fd02"
                   [WHERE "clients"."company_id" = $1]
       description: Archives (deactivates) the employee, which prevents them from accessing
         _rzilient. Answers with an empty body. An id that is not one of your employees
@@ -620,7 +636,7 @@ paths:
         schema:
           type: string
           pattern: "^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z0-9]+$"
-        example: TELRZ066A173D65
+        example: TELRZ0040D87ACC
         description: The device's serial number (letters and digits only, at least
           one of each).
       - name: x-rzilient-agent-hmac
@@ -730,7 +746,7 @@ paths:
         schema:
           type: string
           pattern: "^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z0-9]+$"
-        example: TELRZ4B38DD5687
+        example: TELRZ007D82ECA2
         description: The device's serial number (letters and digits only, at least
           one of each).
       - name: x-rzilient-agent-hmac
@@ -880,11 +896,11 @@ paths:
                   total: 1
                   pages: 1
                 devices:
-                - id: 44d187d6-4c04-4645-8f8f-1d25e139eb9e
+                - id: 14d9ce4d-c05f-4815-8d98-d8d2967f613e
                   brand: Apple
                   model: MacBook
                   category: Laptops
-                  serial_number: ROe6c44fed
+                  serial_number: RO2fb66846
                   imei:
                   telemetry: 'off'
                   device_name:
@@ -904,7 +920,7 @@ paths:
                   security:
                     encryption:
                   tags: []
-                  last_updated_at: '2026-12-01T19:02:38.449+01:00'
+                  last_updated_at: '2026-12-01T19:30:26.497+01:00'
                   assigned_to:
                     id: 0
                   incident:
@@ -995,13 +1011,13 @@ paths:
                 - etrete
                 - show_this
                 assigned_to:
-                  id: fa7c7a79-59b1-403e-aa6f-6deb500f50a8
+                  id: eeadb0eb-8bf4-4768-9a83-c63a66f06b0a
           application/x-www-form-urlencoded:
             schema:
               "$ref": "#/components/schemas/FleetDeviceRequest"
             example:
               device:
-                serial_number: NEWRZ377E0843
+                serial_number: NEWRZDCEA25A4
                 brand: Dell
                 model: Latitude 5540
                 category: Laptops
@@ -1023,7 +1039,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/FleetDeviceCreated"
               example:
-                id: 84936b1e-8b8a-4c34-bb60-cd7473147d47
+                id: 77b314af-83c6-4a4a-8372-36b67b396bf9
                 assigned_to:
                   id: 0
         '401':
@@ -1072,7 +1088,7 @@ paths:
         schema:
           type: string
           format: uuid
-        example: 7ab37a6e-75b4-4c8b-9211-cfc80d8ba0b9
+        example: 77bc9c97-5b2d-4bb3-b1dc-bf7e8850dc82
         description: The device's id.
       responses:
         '200':
@@ -1082,11 +1098,11 @@ paths:
               schema:
                 "$ref": "#/components/schemas/FleetDevice"
               example:
-                id: 4b3955e3-1481-4c78-a18f-c85e2d470e0a
+                id: 464a6399-6e56-4856-9c4b-6170f6af665a
                 brand: Apple
                 model: MacBook Pro 14
                 category: Laptops
-                serial_number: TESTRZSPECDD6CB0F6
+                serial_number: TESTRZSPECB44BC463
                 imei:
                 telemetry: 'on'
                 device_name:
@@ -1109,9 +1125,9 @@ paths:
                 security:
                   encryption:
                 tags: []
-                last_updated_at: '2026-12-01T19:02:33.563+01:00'
+                last_updated_at: '2026-12-01T19:30:20.747+01:00'
                 assigned_to:
-                  id: d33ee373-8c6b-4831-b152-6cfad0d38c09
+                  id: a27e96b9-6147-4fcc-932c-427a32c6f773
                 incident:
         '401':
           description: No token, an unknown token, or a read-only token.
@@ -1124,7 +1140,7 @@ paths:
                 message: This key is not bound to a company.
       description: Returns one device of your company, with the same `incident` field
         as the list. An id that is not one of your devices answers `200` with an empty
-        body.
+        JSON object, `{}`.
     patch:
       summary: Update a device (PATCH)
       tags:
@@ -1136,7 +1152,7 @@ paths:
         schema:
           type: string
           format: uuid
-        example: e78bb871-72b3-40bf-bc38-ba99463ca537
+        example: 0dfbb730-b08c-4a08-bd9e-ea970eede00a
         description: The device's id.
       requestBody:
         content:
@@ -1149,7 +1165,7 @@ paths:
                   status: enrolled
                   online: true
                 assigned_to:
-                  id: 84bb2abc-bbbb-43f1-95ee-bef32eb0361c
+                  id: 2e6da1a6-76b2-4d41-8585-8fad2b406da7
       responses:
         '204':
           description: Updated.
@@ -1165,7 +1181,7 @@ paths:
         schema:
           type: string
           format: uuid
-        example: 7ca5ccd1-9ab9-4c33-816d-44edd7f5bb70
+        example: 2b29c0e2-f68f-4f87-b429-6af007557fed
         description: The device's id.
       requestBody:
         content:
@@ -1174,7 +1190,7 @@ paths:
               "$ref": "#/components/schemas/FleetDeviceRequest"
             example:
               device:
-                serial_number: TESTRZSPECD13C2CB3
+                serial_number: TESTRZSPECC984CB16
                 brand: Apple
                 model: MacBook Pro 14
                 tags:
@@ -1337,7 +1353,7 @@ paths:
         schema:
           type: string
           format: uuid
-        example: 6465689a-d9a0-4683-849b-4cb5db17fd2d
+        example: 18060525-68b6-4062-8d20-54dd6ae221d4
         description: The catalogue item's id.
       - name: inventory[type]
         in: query
@@ -1369,7 +1385,7 @@ paths:
                 "$ref": "#/components/schemas/Error"
               example:
                 status: system.standard.error
-                error: Couldn't find Computer with 'id'="5a1c5ed9-43b9-4a80-ae6a-dd9587c86529"
+                error: Couldn't find Computer with 'id'="f140f193-22e4-4550-b86b-609232e4f265"
                   [WHERE "computers"."provider_id" = $1]
         '422':
           description: Every item you own, today.
@@ -1397,7 +1413,7 @@ paths:
         schema:
           type: string
           format: uuid
-        example: ca90c50b-c3de-4d3f-a07c-1e3284cffa65
+        example: a05d068a-7a86-4566-8a07-c1d8c07a35ff
         description: The catalogue item's id.
       requestBody:
         content:
@@ -1495,53 +1511,53 @@ paths:
                   pages: 1
                 notifications:
                 - actor:
-                    id: f3f66f58-fddd-4496-9b94-e4f25a55c12d
-                    label: Bill
-                    key: provider.doe_217_45bed056@provider.fr
+                    id: 6f0b0081-6c32-4360-b18d-069ce7d5403c
+                    label: Donte
+                    key: provider.doe_220_f17f5eb1@provider.fr
                   target:
                     type: Client
-                    id: 722751be-08ff-45fc-ac10-2d5b99ebf999
+                    id: bb2c461c-d072-43c4-9bf6-487a67062769
                     label: Notif Manager
-                    key: notif.manager5a721c98@testcompany.test
+                    key: notif.managerd4c7c9b0@testcompany.test
                     status: active
-                  id: b1b2e9b9-3433-410e-bf19-3f87c25f11f0
+                  id: 5ddf04c1-b1ee-4803-8102-3a4bbe413a9b
                   event: parcel
                   action: update
-                  created_at: '2026-12-01T19:02:36.686+01:00'
+                  created_at: '2026-12-01T19:30:24.103+01:00'
                   read_at:
-                  humanized: Bill updates parcel Notif Manager (notif.manager5a721c98@testcompany.test)
+                  humanized: Donte updates parcel Notif Manager (notif.managerd4c7c9b0@testcompany.test)
                 - actor:
-                    id: f3f66f58-fddd-4496-9b94-e4f25a55c12d
-                    label: Bill
-                    key: provider.doe_217_45bed056@provider.fr
+                    id: 6f0b0081-6c32-4360-b18d-069ce7d5403c
+                    label: Donte
+                    key: provider.doe_220_f17f5eb1@provider.fr
                   target:
                     type: Client
-                    id: 722751be-08ff-45fc-ac10-2d5b99ebf999
+                    id: bb2c461c-d072-43c4-9bf6-487a67062769
                     label: Notif Manager
-                    key: notif.manager5a721c98@testcompany.test
+                    key: notif.managerd4c7c9b0@testcompany.test
                     status: active
-                  id: 8c82ff47-39d6-4966-98f0-ecfb3520d484
+                  id: 18c915bb-5fa2-4a4b-81fb-abaf83645495
                   event: parcel
                   action: update
-                  created_at: '2026-12-01T19:02:36.685+01:00'
+                  created_at: '2026-12-01T19:30:24.102+01:00'
                   read_at:
-                  humanized: Bill updates parcel Notif Manager (notif.manager5a721c98@testcompany.test)
+                  humanized: Donte updates parcel Notif Manager (notif.managerd4c7c9b0@testcompany.test)
                 - actor:
-                    id: f3f66f58-fddd-4496-9b94-e4f25a55c12d
-                    label: Bill
-                    key: provider.doe_217_45bed056@provider.fr
+                    id: 6f0b0081-6c32-4360-b18d-069ce7d5403c
+                    label: Donte
+                    key: provider.doe_220_f17f5eb1@provider.fr
                   target:
                     type: Client
-                    id: 722751be-08ff-45fc-ac10-2d5b99ebf999
+                    id: bb2c461c-d072-43c4-9bf6-487a67062769
                     label: Notif Manager
-                    key: notif.manager5a721c98@testcompany.test
+                    key: notif.managerd4c7c9b0@testcompany.test
                     status: active
-                  id: 0c31b73c-e561-4f43-953f-3e23ab3b5a3c
+                  id: d9149863-eeb0-475e-acca-436aabec5ade
                   event: parcel
                   action: update
-                  created_at: '2026-12-01T19:02:36.684+01:00'
+                  created_at: '2026-12-01T19:30:24.101+01:00'
                   read_at:
-                  humanized: Bill updates parcel Notif Manager (notif.manager5a721c98@testcompany.test)
+                  humanized: Donte updates parcel Notif Manager (notif.managerd4c7c9b0@testcompany.test)
           headers:
             X-Total-Count:
               description: Total number of records.
@@ -1627,30 +1643,30 @@ paths:
                   total: 1
                   pages: 1
                 orders:
-                - id: 7f16da9f-391f-4ab5-82bb-e085f5ff5fb7
+                - id: 7e13e3c5-6c8f-4fec-9448-b6ef2fecbe15
                   order_type: purchase
                   step: 2
                   label: Test Order for Spec
                   total_amount: 1299
                   status: confirmed
-                  requested_delivery_date: '2026-12-11T19:02:38.204+01:00'
-                  scheduled_order_date: '2026-12-11T19:02:38.204+01:00'
+                  requested_delivery_date: '2026-12-11T19:30:26.132+01:00'
+                  scheduled_order_date: '2026-12-11T19:30:26.132+01:00'
                   notification: false
                   remove_account: false
                   remove_profile: false
                   contact_phone: "+34600000000"
-                  contact_email: order.managerbddfcd6b@testcompany.test
+                  contact_email: order.manager8a21c1be@testcompany.test
                   billing_type: buy
                   installation_needed: false
                   comment: RSpec test order
-                  created_at: '2026-12-01T19:02:38.205+01:00'
+                  created_at: '2026-12-01T19:30:26.133+01:00'
                   parcel:
                   delivery_address: Carrer Test 1, Barcelona
                   recipient:
-                    id: ddd1fb1d-1d7b-4b98-a5fe-2a17825d1cd0
+                    id: 792e33c9-c1c0-42d4-be83-9eea8cd37948
                     first_name: Order
                     last_name: Manager
-                    email: order.managerbddfcd6b@testcompany.test
+                    email: order.manager8a21c1be@testcompany.test
                     phone_number: ''
                     role: manager
                     title:
@@ -1658,13 +1674,13 @@ paths:
                     address_street:
                     stock_account: false
                     system_managed: false
-                    site_id: 3cfff4b9-e0d5-4558-aeaa-ffbd000d20df
+                    site_id: 3cb2a8a3-ddb3-49d3-867f-36d5a91f1b3e
                     onboarding_date:
                     offboarding_date:
                     secondary_email:
                     welcome_email:
                     profile: {}
-                    created_at: '2026-12-01T19:02:38.203+01:00'
+                    created_at: '2026-12-01T19:30:26.130+01:00'
                     last_sign_in_at:
                     status: active
                     active: true
@@ -1681,15 +1697,15 @@ paths:
                     area: 0
                     position: N/d
                     orders:
-                    - id: 7f16da9f-391f-4ab5-82bb-e085f5ff5fb7
+                    - id: 7e13e3c5-6c8f-4fec-9448-b6ef2fecbe15
                       order_type: purchase
                       status: confirmed
-                      scheduled_order_date: '2026-12-11T19:02:38.204+01:00'
+                      scheduled_order_date: '2026-12-11T19:30:26.132+01:00'
                   client:
-                    id: ddd1fb1d-1d7b-4b98-a5fe-2a17825d1cd0
+                    id: 792e33c9-c1c0-42d4-be83-9eea8cd37948
                     first_name: Order
                     last_name: Manager
-                    email: order.managerbddfcd6b@testcompany.test
+                    email: order.manager8a21c1be@testcompany.test
                     phone_number: ''
                     role: manager
                     title:
@@ -1697,13 +1713,13 @@ paths:
                     address_street:
                     stock_account: false
                     system_managed: false
-                    site_id: 3cfff4b9-e0d5-4558-aeaa-ffbd000d20df
+                    site_id: 3cb2a8a3-ddb3-49d3-867f-36d5a91f1b3e
                     onboarding_date:
                     offboarding_date:
                     secondary_email:
                     welcome_email:
                     profile: {}
-                    created_at: '2026-12-01T19:02:38.203+01:00'
+                    created_at: '2026-12-01T19:30:26.130+01:00'
                     last_sign_in_at:
                     status: active
                     active: true
@@ -1720,10 +1736,10 @@ paths:
                     area: 0
                     position: N/d
                     orders:
-                    - id: 7f16da9f-391f-4ab5-82bb-e085f5ff5fb7
+                    - id: 7e13e3c5-6c8f-4fec-9448-b6ef2fecbe15
                       order_type: purchase
                       status: confirmed
-                      scheduled_order_date: '2026-12-11T19:02:38.204+01:00'
+                      scheduled_order_date: '2026-12-11T19:30:26.132+01:00'
                   order_items_attributes: []
           headers:
             X-Total-Count:
@@ -1774,30 +1790,30 @@ paths:
               schema:
                 "$ref": "#/components/schemas/OrderSummary"
               example:
-                id: a146b3f8-e993-4d1e-9da0-6783db4fd5fe
+                id: 53bf9ac1-321b-4f51-9dc2-04c82a56fe95
                 order_type: purchase
                 step: 2
                 label: Test Order for Spec
                 total_amount: 1299
                 status: confirmed
-                requested_delivery_date: '2026-12-11T19:02:38.256+01:00'
-                scheduled_order_date: '2026-12-11T19:02:38.256+01:00'
+                requested_delivery_date: '2026-12-11T19:30:26.221+01:00'
+                scheduled_order_date: '2026-12-11T19:30:26.221+01:00'
                 notification: false
                 remove_account: false
                 remove_profile: false
                 contact_phone: "+34600000000"
-                contact_email: order.managercb001048@testcompany.test
+                contact_email: order.manager9fed91d8@testcompany.test
                 billing_type: buy
                 installation_needed: false
                 comment: RSpec test order
-                created_at: '2026-12-01T19:02:38.256+01:00'
+                created_at: '2026-12-01T19:30:26.222+01:00'
                 parcel:
                 delivery_address: Carrer Test 1, Barcelona
                 recipient:
-                  id: ecf584e4-f3f5-4165-a3dc-d06706ed3865
+                  id: ab6011ed-1bb8-4276-be03-15fc5d21ef26
                   first_name: Order
                   last_name: Manager
-                  email: order.managercb001048@testcompany.test
+                  email: order.manager9fed91d8@testcompany.test
                   phone_number: ''
                   role: manager
                   title:
@@ -1805,13 +1821,13 @@ paths:
                   address_street:
                   stock_account: false
                   system_managed: false
-                  site_id: 42a42c18-465f-40c8-8e3d-78bc0e9d00ad
+                  site_id: 826aeb0b-a879-4539-a9cb-08fc8527c15f
                   onboarding_date:
                   offboarding_date:
                   secondary_email:
                   welcome_email:
                   profile: {}
-                  created_at: '2026-12-01T19:02:38.254+01:00'
+                  created_at: '2026-12-01T19:30:26.220+01:00'
                   last_sign_in_at:
                   status: active
                   active: true
@@ -1828,15 +1844,15 @@ paths:
                   area: 0
                   position: N/d
                   orders:
-                  - id: a146b3f8-e993-4d1e-9da0-6783db4fd5fe
+                  - id: 53bf9ac1-321b-4f51-9dc2-04c82a56fe95
                     order_type: purchase
                     status: confirmed
-                    scheduled_order_date: '2026-12-11T19:02:38.256+01:00'
+                    scheduled_order_date: '2026-12-11T19:30:26.221+01:00'
                 client:
-                  id: ecf584e4-f3f5-4165-a3dc-d06706ed3865
+                  id: ab6011ed-1bb8-4276-be03-15fc5d21ef26
                   first_name: Order
                   last_name: Manager
-                  email: order.managercb001048@testcompany.test
+                  email: order.manager9fed91d8@testcompany.test
                   phone_number: ''
                   role: manager
                   title:
@@ -1844,13 +1860,13 @@ paths:
                   address_street:
                   stock_account: false
                   system_managed: false
-                  site_id: 42a42c18-465f-40c8-8e3d-78bc0e9d00ad
+                  site_id: 826aeb0b-a879-4539-a9cb-08fc8527c15f
                   onboarding_date:
                   offboarding_date:
                   secondary_email:
                   welcome_email:
                   profile: {}
-                  created_at: '2026-12-01T19:02:38.254+01:00'
+                  created_at: '2026-12-01T19:30:26.220+01:00'
                   last_sign_in_at:
                   status: active
                   active: true
@@ -1867,10 +1883,10 @@ paths:
                   area: 0
                   position: N/d
                   orders:
-                  - id: a146b3f8-e993-4d1e-9da0-6783db4fd5fe
+                  - id: 53bf9ac1-321b-4f51-9dc2-04c82a56fe95
                     order_type: purchase
                     status: confirmed
-                    scheduled_order_date: '2026-12-11T19:02:38.256+01:00'
+                    scheduled_order_date: '2026-12-11T19:30:26.221+01:00'
                 order_items_attributes: []
         '404':
           description: Not found for your company.
@@ -1896,7 +1912,7 @@ paths:
         schema:
           type: string
           format: uuid
-        example: 7a7d95e9-4e99-4b79-918d-060e374c789d
+        example: 5bd867d5-b63a-4df1-a9c2-2b21c2d7383f
         description: The order's id.
       requestBody:
         content:
@@ -1913,14 +1929,14 @@ paths:
               schema:
                 "$ref": "#/components/schemas/OrderSummary"
               example:
-                id: 7a7d95e9-4e99-4b79-918d-060e374c789d
+                id: 5bd867d5-b63a-4df1-a9c2-2b21c2d7383f
                 order_type: assignment
                 step:
-                label: '473837243'
-                total_amount: 1884
+                label: '052432689'
+                total_amount: 1368
                 status: approved
-                requested_delivery_date: '2026-12-03T19:02:21.581+01:00'
-                scheduled_order_date: '2026-12-03T19:02:21.581+01:00'
+                requested_delivery_date: '2026-12-03T19:30:04.814+01:00'
+                scheduled_order_date: '2026-12-03T19:30:04.814+01:00'
                 notification: false
                 remove_account: false
                 remove_profile: false
@@ -1929,19 +1945,19 @@ paths:
                 billing_type: buy
                 installation_needed:
                 comment:
-                created_at: '2026-12-01T19:02:21.585+01:00'
+                created_at: '2026-12-01T19:30:04.826+01:00'
                 parcel:
                 delivery_address:
                 recipient:
-                  id: 69f6a95d-66eb-45a5-835a-7d1e5994ae33
-                  first_name: Everett
-                  last_name: Koelpin
-                  email: john.doe_21_e5896ad4@entreprise.fr
-                  phone_number: "+81 199 067 0597"
+                  id: f7f3cbd6-f47e-4d1d-b0a3-4c2fc706bccd
+                  first_name: Tamatha
+                  last_name: Kutch
+                  email: john.doe_21_8923bfd3@entreprise.fr
+                  phone_number: "+30 976-304-3995"
                   role: employee
                   title:
-                  budget: 75
-                  address_street: 282 Prosacco Well
+                  budget: 17
+                  address_street: 114 Josette Prairie
                   stock_account: false
                   system_managed: false
                   site_id:
@@ -1950,7 +1966,7 @@ paths:
                   secondary_email:
                   welcome_email:
                   profile: {}
-                  created_at: '2026-12-01T19:02:20.982+01:00'
+                  created_at: '2026-12-01T19:30:03.180+01:00'
                   last_sign_in_at:
                   status: inactive
                   active: true
@@ -1965,27 +1981,27 @@ paths:
                   show_price: true
                   show_purchase: true
                   is_onboarded: false
-                  area: 3
+                  area: 6
                   position: N/d
                   orders:
-                  - id: 51e96f0a-b94f-4a3c-be27-5a02966632ee
+                  - id: ff2c2869-4dbc-4270-b04f-6c6ea09e05d8
                     order_type: assignment
                     status: confirmed
                     scheduled_order_date:
-                  - id: 7a7d95e9-4e99-4b79-918d-060e374c789d
+                  - id: 5bd867d5-b63a-4df1-a9c2-2b21c2d7383f
                     order_type: assignment
                     status: approved
-                    scheduled_order_date: '2026-12-03T19:02:21.581+01:00'
+                    scheduled_order_date: '2026-12-03T19:30:04.814+01:00'
                 client:
-                  id: 25b326a7-9e0f-4add-8283-27935f2328ae
-                  first_name: Leisa
-                  last_name: Parisian
-                  email: john.doe_20_c2907045@entreprise.fr
-                  phone_number: "+20 (539) 270-4825"
+                  id: 39cfc407-6359-466d-b3c6-cd998904477a
+                  first_name: Gregg
+                  last_name: Kirlin
+                  email: john.doe_20_9876f968@entreprise.fr
+                  phone_number: "+84 (961) 208-1422"
                   role: manager
                   title:
-                  budget: 10
-                  address_street: 16541 Zulauf Shoals
+                  budget: 100
+                  address_street: 75672 Lebsack Garden
                   stock_account: false
                   system_managed: false
                   site_id:
@@ -1994,7 +2010,7 @@ paths:
                   secondary_email:
                   welcome_email:
                   profile: {}
-                  created_at: '2026-12-01T19:02:20.974+01:00'
+                  created_at: '2026-12-01T19:30:03.162+01:00'
                   last_sign_in_at:
                   status: inactive
                   active: true
@@ -2012,29 +2028,29 @@ paths:
                   area: 4
                   position: N/d
                   orders:
-                  - id: 1a92ff18-c73e-4639-86d2-d954ba32eac7
+                  - id: f98ef546-b9a9-4ef8-94d8-6f387b05e5cb
                     order_type: purchase
                     status: confirmed
                     scheduled_order_date:
                 order_items_attributes:
-                - id: 899df12a-93dc-4d1a-9e76-aac09826ae39
-                  label: '184186302'
+                - id: e92b4552-9e5f-43e2-b6d9-0da9082348a3
+                  label: '244597878'
                   specs:
                   keyboard_layout:
                   screen:
                   memory:
                   storage:
                   subscription:
-                  unit_price: 942
+                  unit_price: 684
                   quantity: 2
                   orderable:
-                    id: a9fb9c61-ff2a-42c9-ac39-e7f0953d2bd0
+                    id: ab09d107-e756-462e-97e8-6696aff28a43
                     available: true
-                    brand: Koelpin-Wisozk
-                    carbon_savings_score: 210
+                    brand: Mraz-Rowe
+                    carbon_savings_score: 17
                     category: Laptops
                     cpu_gen:
-                    created_at: '2026-12-01T19:02:21.717+01:00'
+                    created_at: '2026-12-01T19:30:05.197+01:00'
                     description:
                     for_subscription: true
                     gnu_linux: false
@@ -2042,33 +2058,34 @@ paths:
                     graphics:
                     keyboard_layout:
                     memory:
-                    model: Windows, Windows Server 2019
+                    model: OpenBSD, OpenBSD 6
                     owner_id:
                     part_number:
-                    price: 70606
+                    price: 34186
                     processor:
-                    provider_id: 51bc7812-4271-4d84-bd28-75247f4e1b0d
+                    provider_id: 207c4fdf-2edb-4344-b1f4-c6ce57fe562d
                     release_year:
                     resolution:
                     screen:
-                    sku: 96WbyCeBRi
+                    sku: I0zDW4VyPQ
                     source: provider
                     stock: 10
                     storage:
                     storage_type:
-                    updated_at: '2026-12-01T19:02:21.719+01:00'
+                    updated_at: '2026-12-01T19:30:05.206+01:00'
                     webcam: true
                   orderable_type: Computer
                   deposition:
                   destination:
                   destination_site_id:
                   purpose: none
+                  replaces_company_article_id: false
                   incident:
-                  price: 70606
+                  price: 34186
                   description: ''
                   pictures:
                   - filename: test.jpg
-                    url: https://rzilient-pictures.s3.eu-west-3.amazonaws.com/cbh39a9l16welyqosdj1vmkbfz5z
+                    url: https://rzilient-pictures.s3.eu-west-3.amazonaws.com/lc7shr6set1xg18bbr1iyd1pk1l1
       description: |
         For suppliers connected to _rzilient by webhook. Not callable with a bearer token.
 
@@ -2092,7 +2109,7 @@ paths:
         schema:
           type: string
           format: uuid
-        example: cf2f87e0-3276-47b9-a88b-7fd1e04d625a
+        example: 60b88ac5-1279-4376-b05b-12da77e39d7f
         description: The order's id.
       responses:
         '200':
@@ -2116,7 +2133,7 @@ paths:
         schema:
           type: string
           format: uuid
-        example: 129e98a2-f3e6-4496-a4a2-275a96b1e594
+        example: 4272619f-e7d0-4e96-acc4-737933583297
         description: The order's id.
       requestBody:
         content:
@@ -2225,31 +2242,31 @@ paths:
                 items:
                   "$ref": "#/components/schemas/ApiKey"
               example:
-              - id: 6c1c8b7e-96fa-4b1a-8a31-361d2f06764a
-                bearer_id: e3bd368e-88da-4393-b88d-87aeea6c8f0d
+              - id: 59e312fd-d9a2-4fe9-bb35-777d24b94096
+                bearer_id: 90b959ce-20b0-4307-a6b1-7225989ab055
                 bearer_type: Provider
-                created_at: '2026-12-01T19:02:32.161+01:00'
+                created_at: '2026-12-01T19:30:19.130+01:00'
+                current_request_ip: 127.0.0.1
+                last_request_at: '2026-12-01T19:30:19.141+01:00'
+                name: TestProvider MacGyver, Ondricka and Ruecker 42-b8cd
+                referable_id: c60b69aa-bc43-44af-8351-8c9543da25ca
+                referable_type: Company
+                request_count: 1
+                token_digest: 18b6cc3f8a148b92a11877313613aa591b0ca516120f8ab7d517fef8191eb0c7
+                updated_at: '2026-12-01T19:30:19.141+01:00'
+                read_only: false
+              - id: efeafc0f-86f5-48e2-94a7-11102da238b8
+                bearer_id: 90b959ce-20b0-4307-a6b1-7225989ab055
+                bearer_type: Provider
+                created_at: '2026-12-01T19:30:19.136+01:00'
                 current_request_ip:
                 last_request_at:
                 name: Second token
-                referable_id: 33a3a775-c742-4f6d-9cbc-7a7757d9e8dd
+                referable_id: c60b69aa-bc43-44af-8351-8c9543da25ca
                 referable_type: Company
                 request_count: 0
-                token_digest: 488776ec5d1f23d5be9e839925f8c572f23359b80e39c6c8c5982b3d891b28c1
-                updated_at: '2026-12-01T19:02:32.161+01:00'
-                read_only: false
-              - id: 7a284ba7-6849-4f56-89d0-c1f280547688
-                bearer_id: e3bd368e-88da-4393-b88d-87aeea6c8f0d
-                bearer_type: Provider
-                created_at: '2026-12-01T19:02:32.153+01:00'
-                current_request_ip: 127.0.0.1
-                last_request_at: '2026-12-01T19:02:32.166+01:00'
-                name: TestProvider Carter and Sons 40-de45
-                referable_id: 33a3a775-c742-4f6d-9cbc-7a7757d9e8dd
-                referable_type: Company
-                request_count: 1
-                token_digest: 45c07899d4a70612b3d58b9107503fe828f4a0a9d6787fd20131636d73598339
-                updated_at: '2026-12-01T19:02:32.167+01:00'
+                token_digest: 64549564c12ba49d3458ef1429ecbc7fecca721d728dfc191422b31690f0cc53
+                updated_at: '2026-12-01T19:30:19.136+01:00'
                 read_only: false
       description: 'Lists the API keys owned by the owner of the token used for this
         request: for a customer API token, every API token of your company. Token
@@ -2267,7 +2284,7 @@ paths:
         schema:
           type: string
           format: uuid
-        example: 62e99e8e-e2c6-4cc4-849b-5f50a81ffea5
+        example: 8b6f4215-60bd-49a1-844f-6171cc067699
         description: The API key's id.
       responses:
         '200':
@@ -2639,11 +2656,14 @@ components:
           type: string
         onboarding_date:
           nullable: true
-          format: date
+          type: string
+          description: ISO 8601 date-time (a datetime column).
+          format: date-time
         offboarding_date:
           nullable: true
           type: string
-          format: date
+          description: ISO 8601 date-time (a datetime column).
+          format: date-time
         active:
           type: boolean
           description: Whether the employee is active.
@@ -2819,12 +2839,16 @@ components:
               type: string
             onboarding_date:
               type: string
-              format: date
+              description: ISO 8601; a plain date such as 2026-01-31 is also accepted
+                and stored as midnight.
+              format: date-time
             address_street:
               type: string
             offboarding_date:
               type: string
-              format: date
+              description: ISO 8601; a plain date such as 2026-01-31 is also accepted
+                and stored as midnight.
+              format: date-time
             active:
               type: boolean
             userId:
@@ -2847,11 +2871,15 @@ components:
               type: string
             onboarding_date:
               type: string
-              format: date
+              description: ISO 8601; a plain date such as 2026-01-31 is also accepted
+                and stored as midnight.
+              format: date-time
             offboarding_date:
               nullable: true
               type: string
-              format: date
+              description: ISO 8601; a plain date such as 2026-01-31 is also accepted
+                and stored as midnight.
+              format: date-time
             role:
               type: string
               description: Reset to `employee` when omitted. `not defined` is stored
@@ -3270,12 +3298,13 @@ components:
           - received
         requested_delivery_date:
           type: string
-          format: date
+          description: The delivery date the requester asked for (a datetime column).
+          format: date-time
         scheduled_order_date:
           type: string
           description: 'The date the order is scheduled for: the onboarding date for
             an onboarding, the requested date for an offboarding.'
-          format: date
+          format: date-time
         notification:
           type: boolean
           description: Whether notification emails are sent for this order.
@@ -3417,11 +3446,11 @@ components:
           nullable: true
         mdm_ids:
           type: object
-          properties:
-            rzilient:
-              type: string
-          required:
-          - rzilient
+          description: Your own identifiers for this employee, keyed by the lower-cased
+            name of the integration that set them (the `userId` sent on create or
+            update). Free-form; there may be no keys at all.
+          additionalProperties:
+            type: string
         tags:
           type: array
           items: {}
@@ -3702,6 +3731,8 @@ components:
           nullable: true
         purpose:
           type: string
+        replaces_company_article_id:
+          type: boolean
         incident:
           nullable: true
         price:
@@ -3739,6 +3770,7 @@ components:
       - destination
       - destination_site_id
       - purpose
+      - replaces_company_article_id
       - incident
       - price
       - description
