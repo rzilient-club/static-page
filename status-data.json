@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-02T01:52:29Z",
+  "fetched_at": "2026-12-02T02:05:23Z",
   "sites": [
     {
       "id": "9a54b566-d2c5-4d4a-b78b-002de23b3767",
@@ -7,8 +7,8 @@
       "name": "Inventory",
       "url": "https://api.rzilient.tech/inflow/companies/v1/getCompany",
       "state": "up",
-      "last_checked_at": "2026-12-02T01:50:01.292648Z",
-      "response_ms": 432
+      "last_checked_at": "2026-12-02T02:05:00.705473Z",
+      "response_ms": 640
     },
     {
       "id": "c9fe2637-441b-499d-82d7-957cba183943",
@@ -16,8 +16,8 @@
       "name": "Global API v2",
       "url": "https://global.api.rzilient.tech/up",
       "state": "up",
-      "last_checked_at": "2026-12-02T01:49:50.485444Z",
-      "response_ms": 414
+      "last_checked_at": "2026-12-02T02:04:51.759755Z",
+      "response_ms": 596
     },
     {
       "id": "f451d0d7-7760-4cbc-bcc2-45df00bb9f69",
@@ -25,8 +25,8 @@
       "name": "CDN - Static Assets (DigitalOcean Spaces) ",
       "url": "https://resources.rzilient.tech/assets/images/rzilient_logo_large.png",
       "state": "up",
-      "last_checked_at": "2026-12-02T01:49:29.792969Z",
-      "response_ms": 67
+      "last_checked_at": "2026-12-02T02:04:29.880472Z",
+      "response_ms": 123
     },
     {
       "id": "5bbc2f99-fe6c-4889-9e1b-6744cb20546f",
@@ -34,8 +34,8 @@
       "name": "SAML SSO",
       "url": "https://global.api.rzilient.tech/auth/saml/login",
       "state": "up",
-      "last_checked_at": "2026-12-02T01:45:22.956577Z",
-      "response_ms": 355
+      "last_checked_at": "2026-12-02T02:00:22.977848Z",
+      "response_ms": 621
     },
     {
       "id": "4aa545e7-5515-4821-b15d-c9aeb927f9e3",
@@ -44,7 +44,7 @@
       "url": "https://eu.api.rzilient.tech/up",
       "state": "down",
       "last_checked_at": "2026-12-02T01:28:28.492120Z",
-      "response_ms": 257
+      "response_ms": 477
     },
     {
       "id": "cc8d5904-73f4-4692-8e6d-0fc29dd0f232",
@@ -52,8 +52,8 @@
       "name": "Rzilient Platform",
       "url": "https://join.rzilient.club",
       "state": "up",
-      "last_checked_at": "2026-12-02T01:45:28.484148Z",
-      "response_ms": 233
+      "last_checked_at": "2026-12-02T02:00:28.453393Z",
+      "response_ms": 212
     }
   ],
   "outages": [
