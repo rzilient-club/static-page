@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>IAM add-on setup — _rzilient.tech</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Set up the _rzilient IAM add-on with Microsoft Entra: see which SaaS applications your company uses, who has access and when they last signed in, grant and revoke access, run access reviews and remove a leaver's Microsoft 365 licences.">
+    <link rel="icon" type="image/x-icon" href="https://resources.rzilient.tech/assets/images/rzilient-sidebar-small-logo-lime.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/vpn-section.css">
+    <link rel="stylesheet" href="css/pulzar.css">
+    <link rel="stylesheet" href="css/mcp.css">
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<div class="page">
+
+    <!-- Nav -->
+    <nav>
+        <a class="nav-logo" href="/">
+            <img src="https://resources.rzilient.tech/assets/images/rzilient-sidebar-small-logo-lime.svg" alt="_rzilient">
+            <span>_rzilient<span class="tech">.tech</span></span>
+        </a>
+        <div class="nav-links">
+            <a class="nav-link" href="/">Home</a>
+            <a class="nav-link" href="/docs/">API Docs</a>
+            <a class="nav-link" href="https://developers.rzilient.tech" target="_blank">Developers</a>
+            <a class="nav-link" href="status.html">Status</a>
+            <a class="nav-link primary" href="https://www.rzilient.club/en/demo" target="_blank">Book a Demo →</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="vpn-hero">
+        <div class="vpn-hero-badge">
+            <span class="dot"></span>
+            For _rzilient Clients
+        </div>
+        <h1>_set up the iam add-on<br><span class="accent">with microsoft entra</span></h1>
+        <p class="vpn-hero-sub">
+            The IAM add-on shows you which SaaS applications your company uses through Microsoft Entra, who has access to each, and when they last signed in to it. It also lets you grant and revoke that access, run periodic access reviews, answer employees' requests for an application, and remove a leaver's Microsoft 365 licences.
+        </p>
+        <div class="vpn-hero-bar">
+            <span class="vpn-proto">IAM</span>
+            <span class="vpn-endpoint">Microsoft Entra · Microsoft Graph</span>
+            <span class="vpn-subnet">On your existing Intune connection</span>
+        </div>
+    </section>
+
+    <!-- Who can do it -->
+    <section class="services reveal">
+        <p class="section-label">Who can do it</p>
+        <h2 class="section-title">_who_can_do_what</h2>
+        <p class="section-desc">The add-on works on top of your existing Microsoft Intune connection: there is no second connection to make. What you add is a few Microsoft Graph permissions on the same app registration.</p>
+        <ul class="guarantees">
+            <li><span><strong>Switching the add-on on or off</strong>, and setting the access-review cadence, is limited to an Owner of your company (and _rzilient root), in Settings &gt; IAM add-on.</span></li>
+            <li><span><strong>Using the add-on</strong> once it is on (Applications, Access reviews, deciding App requests, and the matching AI assistant tools): an Owner, a Manager, or an Admin who administers only this one company. An Admin with access to several companies is refused.</span></li>
+            <li><span><strong>Asking for an application</strong> (App requests): any employee of the company, once the add-on is on.</span></li>
+            <li><span><strong>In Microsoft Entra:</strong> an administrator who can grant admin consent on the app registration, as for the Intune connection.</span></li>
+        </ul>
+    </section>
+
+    <!-- Before you start -->
+    <section class="vpn-specs reveal">
+        <p class="section-label">Before you start</p>
+        <h2 class="section-title">_what_you_need</h2>
+        <p class="section-desc">Two things, and the second one only for "last used" dates.</p>
+        <ul class="guarantees">
+            <li><span><strong>Microsoft Intune connected on _rzilient</strong>, through its app registration in Microsoft Entra. The add-on uses that same connection; a company without an Intune connection gets no application inventory, no grant or revoke, and no licence removal.</span></li>
+            <li><span><strong>For "last used" dates only:</strong> a Microsoft Entra ID P1 or P2 licence on your tenant (see "Last sign-in data" below). Everything else works without it.</span></li>
+        </ul>
+    </section>
+
+    <!-- Step 1: permissions -->
+    <section class="vpn-features reveal">
+        <p class="section-label">Step 1</p>
+        <h2 class="section-title">_add_the_graph_permissions</h2>
+        <p class="section-desc">In the Entra admin center, open your _rzilient app registration, then API permissions &gt; Add a permission &gt; Microsoft Graph &gt; Application permissions, and add the ones you need.</p>
+        <div class="tool-grid">
+            <div class="tool">
+                <span class="tool-kind">read</span>
+                <span class="tool-key">User.Read.All</span>
+                <h4>Match accounts to employees</h4>
+                <p>Already required by the Intune connection. Reads your directory to match each account to one of your employees, and reads which Microsoft 365 licences a leaver holds before removing them.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind">read</span>
+                <span class="tool-key">Application.Read.All</span>
+                <h4>List your applications</h4>
+                <p>Lists your Entra enterprise applications and who is assigned to each, and reads an application's own roles so a grant can only ever use a role that belongs to that application.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind">read</span>
+                <span class="tool-key">AuditLog.Read.All</span>
+                <h4>Last sign-in dates</h4>
+                <p>Reads your Entra sign-in logs to show when each person last signed in to each application. Needs Entra ID P1 or P2.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind write">write</span>
+                <span class="tool-key">AppRoleAssignment.ReadWrite.All</span>
+                <h4>Grant and revoke app roles</h4>
+                <p>Grants and revokes an employee's app role assignment on an application.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind write">write</span>
+                <span class="tool-key">GroupMember.ReadWrite.All</span>
+                <h4>Group-based access</h4>
+                <p>Adds or removes an employee from an Entra group, for applications that give access by group membership instead of an app role.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind write">write</span>
+                <span class="tool-key">LicenseAssignment.ReadWrite.All</span>
+                <h4>Remove leavers' licences</h4>
+                <p>Removes a leaver's Microsoft 365 licences. It is never used to assign a licence.</p>
+            </div>
+        </div>
+        <ul class="guarantees" style="margin-top: 40px;">
+            <li><span><strong>Read is enough to look.</strong> The three read permissions are enough to see your applications. Add the write permissions only if you want _rzilient to change access in your tenant.</span></li>
+            <li><span><strong>A missing permission stops one action.</strong> Without a write permission, only the action that needs it fails; everything else keeps working (see "Troubleshooting").</span></li>
+            <li><span><strong>No directory objects are created or changed.</strong> The write permissions never create, change or delete a user, a group itself, or any other directory object.</span></li>
+        </ul>
+    </section>
+
+    <!-- Steps 2 and 3 -->
+    <section class="vpn-specs reveal">
+        <p class="section-label">Steps 2 and 3</p>
+        <h2 class="section-title">_consent_and_switch_on</h2>
+        <p class="section-desc">Grant consent in Entra, then switch the add-on on in your _rzilient dashboard.</p>
+
+        <div class="specs-grid">
+            <div class="spec-card">
+                <h4>Step 2: Grant admin consent</h4>
+                <ul class="spec-list">
+                    <li>Still on <strong>API permissions</strong>, click <strong>Grant admin consent for &lt;your tenant&gt;</strong> and confirm</li>
+                    <li>Each new permission should read <strong>Granted for &lt;your tenant&gt;</strong></li>
+                    <li>Consent is needed again whenever you add a permission later</li>
+                    <li><strong>Wait about 30 minutes</strong> before checking the result: the change can take that long to reach _rzilient</li>
+                </ul>
+            </div>
+
+            <div class="spec-card">
+                <h4>Step 3: Switch the add-on on</h4>
+                <ul class="spec-list">
+                    <li>An <strong>Owner</strong> of your company (or _rzilient root) switches it on in <strong>Settings &gt; IAM add-on</strong></li>
+                    <li>Until it is on, the Applications, Access reviews and App requests pages tell you the add-on is not switched on</li>
+                    <li>None of the add-on's nightly jobs run for your company until it is on</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Check that it works -->
+    <section class="vpn-specs reveal">
+        <p class="section-label">Check that it works</p>
+        <h2 class="section-title">_first_nightly_sync</h2>
+        <p class="section-desc">The add-on syncs every night. Nothing appears until the first nightly sync after the add-on is on.</p>
+
+        <div class="specs-grid">
+            <div class="spec-card">
+                <h4>Applications</h4>
+                <ul class="spec-list">
+                    <li><strong>Step 1:</strong> Open "Applications" in the sidebar. You see your Entra enterprise applications, with "Microsoft Entra" as their source, and for each the people assigned to it</li>
+                    <li>Accounts _rzilient could not match to an employee are listed under "Accounts with no employee"</li>
+                    <li><strong>Step 2:</strong> Open an application. The "Last used" column fills in only if your tenant has Entra ID P1 or P2 and <code>AuditLog.Read.All</code> is granted</li>
+                </ul>
+            </div>
+
+            <div class="spec-card">
+                <h4>Access reviews &amp; App requests</h4>
+                <ul class="spec-list">
+                    <li><strong>Access reviews</strong> stays empty until a review campaign exists. Campaigns are off by default: an Owner sets a quarterly or semiannual cadence (or turns it back off) in Settings &gt; IAM add-on</li>
+                    <li>The first campaign is then opened by the next nightly run, and the next one once the cadence has elapsed. Managers get a reminder email 7 days and 1 day before a campaign closes, while decisions are still pending</li>
+                    <li><strong>App requests</strong> lists the applications employees have asked for. It does not depend on the sync: it fills in as people file requests</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI assistant tools -->
+    <section class="vpn-features reveal">
+        <p class="section-label">In your AI assistant</p>
+        <h2 class="section-title">_same_data_same_people</h2>
+        <p class="section-desc">The <a href="mcp.html">_rzilient AI assistant</a> shows the same data, to the same people. Every write tool except <code>rzilient_request_app_access</code> asks you to confirm before it runs, and write tools are never offered to a read-only assistant connection.</p>
+        <div class="tool-grid">
+            <div class="tool">
+                <span class="tool-kind">read</span>
+                <span class="tool-key">rzilient_list_apps</span>
+                <h4>List applications</h4>
+                <p>Lists your applications, who has access, unused seats and licence cost.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind">read</span>
+                <span class="tool-key">rzilient_get_app</span>
+                <h4>Get application</h4>
+                <p>One application and its accesses.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind">read</span>
+                <span class="tool-key">rzilient_list_unmatched_app_accesses</span>
+                <h4>Unmatched accounts</h4>
+                <p>Accounts not matched to an employee.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind">read</span>
+                <span class="tool-key">rzilient_list_access_reviews</span>
+                <h4>List access reviews</h4>
+                <p>Access review campaigns and their pending decisions.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind">request</span>
+                <span class="tool-key">rzilient_request_app_access</span>
+                <h4>Request an application</h4>
+                <p>Files an app request. It never changes anything in Entra.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind write">write</span>
+                <span class="tool-key">rzilient_grant_app_access</span>
+                <h4>Grant access</h4>
+                <p>Grants an employee access in Entra.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind write">write</span>
+                <span class="tool-key">rzilient_revoke_app_access</span>
+                <h4>Revoke access</h4>
+                <p>Revokes one access in Entra.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind write">write</span>
+                <span class="tool-key">rzilient_remove_licences</span>
+                <h4>Remove licences</h4>
+                <p>Removes an employee's Microsoft 365 licences.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind write">write</span>
+                <span class="tool-key">rzilient_submit_review_decision</span>
+                <h4>Submit review decision</h4>
+                <p>Records a keep or revoke verdict in an access review; revoke removes the access in Entra.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind write">write</span>
+                <span class="tool-key">rzilient_decide_app_access_request</span>
+                <h4>Decide an app request</h4>
+                <p>Approves or denies an app request; approving grants the access in Entra.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Last sign-in data -->
+    <section class="services reveal">
+        <p class="section-label">Last sign-in data</p>
+        <h2 class="section-title">_entra_id_p1_or_p2</h2>
+        <p class="section-desc">Microsoft only makes sign-in logs available through Graph to tenants with an Entra ID P1 or P2 licence. With one, and <code>AuditLog.Read.All</code> granted, the nightly sync reads each application's successful sign-ins from the last 30 days and fills "Last used" for each person.</p>
+        <div class="spec-strip">
+            <div class="spec">
+                <span class="spec-value">30</span>
+                <span class="spec-label">Days of successful sign-ins read by each nightly sync.</span>
+            </div>
+            <div class="spec">
+                <span class="spec-value">1</span>
+                <span class="spec-label">Feature skipped without P1 or P2 or the permission. The rest of the sync carries on, and no error is shown.</span>
+            </div>
+        </div>
+        <ul class="guarantees" style="margin-top: 40px;">
+            <li><span><strong>Nothing else depends on it.</strong> The application list, the access list and every other part of the sync carry on normally without it.</span></li>
+            <li><span><strong>Dates only move forward.</strong> A "Last used" date already filled in is never cleared: it only ever moves forward when a newer sign-in appears.</span></li>
+            <li><span><strong>No backfill.</strong> Upgrading to P1 or P2 does not bring back sign-ins from before the upgrade.</span></li>
+        </ul>
+    </section>
+
+    <!-- What _rzilient reads, writes and stores -->
+    <section class="vpn-specs reveal">
+        <p class="section-label">Your data</p>
+        <h2 class="section-title">_reads_writes_stores</h2>
+        <p class="section-desc">What _rzilient reads from your tenant, what it writes into it, and what it keeps.</p>
+
+        <div class="specs-grid">
+            <div class="spec-card">
+                <h4>What it reads from your tenant</h4>
+                <ul class="spec-list">
+                    <li>Your enterprise applications (name, application ID, home page and sign-in addresses, used only to find a logo)</li>
+                    <li>Who is assigned to each application</li>
+                    <li>Your directory users, to match accounts to employees</li>
+                    <li>Each application's roles</li>
+                    <li>The members of a group before adding someone to it</li>
+                    <li>The licences a leaver holds</li>
+                    <li>With P1 or P2: successful sign-ins to each application from the last 30 days</li>
+                </ul>
+            </div>
+
+            <div class="spec-card">
+                <h4>What it writes, only with the matching permission</h4>
+                <ul class="spec-list">
+                    <li><strong>Grant and revoke access:</strong> an app role assignment or a group membership, for one employee on one application. Only when someone asks: through the assistant (after you confirm), by approving an app request in "App requests", or by removing access from "Access reviews" (after a confirmation window)</li>
+                    <li>A grant only confirms that Entra recorded the assignment, not that the application itself created an account. Only applications that come from Microsoft Entra can be granted or revoked this way</li>
+                    <li><strong>Remove Microsoft 365 licences:</strong> every Microsoft 365 licence a leaver holds, automatically when an employee's offboarding completes</li>
+                    <li>Automatically, in a nightly check, for a leaver whose offboarding was already completed when it was created (an exit date in the past), and who has not been onboarded again since</li>
+                    <li>Through the assistant with <code>rzilient_remove_licences</code>, after you confirm</li>
+                    <li>A missing permission never stops an offboarding: the licence simply stays until the permission is granted</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tool-grid" style="margin-top: 24px;">
+            <div class="tool">
+                <span class="tool-kind">stored</span>
+                <span class="tool-key">saas_apps</span>
+                <h4>Applications</h4>
+                <p>One row per application: name, source, logo, owner, category, cost and paid seats (the Entra sync fills only the name and logo).</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind">stored</span>
+                <span class="tool-key">saas_app_accesses</span>
+                <h4>Accesses</h4>
+                <p>Who has access to which application, the account email, whether the access is still active, when it was first and last seen, and the last sign-in date.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind">stored</span>
+                <span class="tool-key">saas_app_access_requests</span>
+                <h4>Grants, revokes and requests</h4>
+                <p>Every grant and revoke made through _rzilient, and every app request, with who asked and who decided.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind">stored</span>
+                <span class="tool-key">saas_access_review_campaigns, saas_access_review_decisions</span>
+                <h4>Access reviews</h4>
+                <p>Access review campaigns and each keep or revoke verdict.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind">stored</span>
+                <span class="tool-key">m365_licence_removals</span>
+                <h4>Licence removals</h4>
+                <p>Every licence removal attempt and its outcome.</p>
+            </div>
+            <div class="tool">
+                <span class="tool-kind">history</span>
+                <span class="tool-key">never deleted</span>
+                <h4>Access history is kept</h4>
+                <p>An access that disappears from Entra is marked inactive, never deleted, so the history of who had access is kept.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Switch off -->
+    <section class="services reveal">
+        <p class="section-label">Switch off</p>
+        <h2 class="section-title">_switch_off_or_withdraw_consent</h2>
+        <p class="section-desc">Three levels, from the add-on alone to the whole Microsoft connection.</p>
+        <ul class="guarantees">
+            <li><span><strong>Switch the add-on off:</strong> an Owner of your company (or _rzilient root), in Settings &gt; IAM add-on. The nightly sync, the licence check and the access review campaigns stop for your company, the pages and assistant tools are no longer offered, and offboarding no longer removes licences. Data already synced is not deleted.</span></li>
+            <li><span><strong>Withdraw a permission:</strong> remove it from the app registration's API permissions in Entra. The feature that needs it stops; the rest carries on. Removing the write permissions alone keeps the read-only inventory working.</span></li>
+            <li><span><strong>Stop everything:</strong> disconnect Microsoft Intune in "Settings" &gt; "Integrations" &gt; "Integrated apps". This also stops the Intune device and employee sync.</span></li>
+        </ul>
+    </section>
+
+    <!-- Troubleshooting -->
+    <section class="vpn-features reveal">
+        <p class="section-label">Troubleshooting</p>
+        <h2 class="section-title">_symptom_then_fix</h2>
+        <p class="section-desc">Always wait about 30 minutes after granting a permission before trying again.</p>
+        <div class="prompts">
+            <div class="prompt">
+                <span class="prompt-chevron">&gt;</span>
+                <span>"Applications" says the add-on is not switched on
+                    <span class="prompt-tool">→ An Owner switches it on in Settings &gt; IAM add-on.</span>
+                </span>
+            </div>
+            <div class="prompt">
+                <span class="prompt-chevron">&gt;</span>
+                <span>"Applications" says you cannot open the page
+                    <span class="prompt-tool">→ Only an Owner, a Manager, or an Admin of this one company can.</span>
+                </span>
+            </div>
+            <div class="prompt">
+                <span class="prompt-chevron">&gt;</span>
+                <span>No applications appear after a night
+                    <span class="prompt-tool">→ "Applications" shows a warning naming each missing Microsoft permission and what it unlocks. Grant the one(s) listed and give admin consent again.</span>
+                </span>
+            </div>
+            <div class="prompt">
+                <span class="prompt-chevron">&gt;</span>
+                <span>"Last used" stays empty
+                    <span class="prompt-tool">→ Check for an Entra ID P1 or P2 licence and <code>AuditLog.Read.All</code> with admin consent. Only sign-ins from the last 30 days count.</span>
+                </span>
+            </div>
+            <div class="prompt">
+                <span class="prompt-chevron">&gt;</span>
+                <span>Granting or revoking access fails with a permission error
+                    <span class="prompt-tool">→ Grant <code>AppRoleAssignment.ReadWrite.All</code> (app-role applications) or <code>GroupMember.ReadWrite.All</code> (group-based applications) and give admin consent.</span>
+                </span>
+            </div>
+            <div class="prompt">
+                <span class="prompt-chevron">&gt;</span>
+                <span>A grant or revoke says its outcome is unknown
+                    <span class="prompt-tool">→ Entra could not be reached. The change may or may not have gone through: check in Entra before trying again.</span>
+                </span>
+            </div>
+            <div class="prompt">
+                <span class="prompt-chevron">&gt;</span>
+                <span>A leaver keeps their Microsoft 365 licences
+                    <span class="prompt-tool">→ Grant <code>LicenseAssignment.ReadWrite.All</code> with admin consent.</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="vpn-cta-section reveal">
+        <p class="section-label">Ready to get started?</p>
+        <h2 class="section-title">_open_settings_iam_add_on</h2>
+        <p class="section-desc">Already a client with Microsoft Intune connected? Add the permissions in Entra, then switch the add-on on in your dashboard. Otherwise, book a demo.</p>
+
+        <div class="vpn-cta-buttons">
+            <a class="vpn-btn vpn-btn-primary" href="https://join.rzilient.club" target="_blank" rel="noopener noreferrer">
+                Open the platform <span class="vpn-arrow">→</span>
+            </a>
+            <a class="vpn-btn vpn-btn-secondary" href="mcp.html">
+                AI assistants (MCP) <span class="vpn-arrow">→</span>
+            </a>
+            <a class="vpn-btn vpn-btn-secondary" href="https://www.rzilient.club/en/demo" target="_blank" rel="noopener noreferrer">
+                Book a Demo <span class="vpn-arrow">→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-left">
+            &copy; _rzilient | <span id="year"></span> &middot; _rzilient group — Paris, France
+        </div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/docs/">API Docs</a>
+            <a href="status.html">Status</a>
+            <a href="/terms-of-service-en.html">Terms</a>
+            <a href="/privacy-policy-en.html">Privacy</a>
+        </div>
+    </footer>
+
+</div>
+
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
