@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-10T07:08:38Z",
+  "fetched_at": "2026-12-10T07:28:39Z",
   "sites": [
     {
       "id": "c9fe2637-441b-499d-82d7-957cba183943",
@@ -7,8 +7,8 @@
       "name": "Global API v2",
       "url": "https://global.api.rzilient.tech/up",
       "state": "up",
-      "last_checked_at": "2026-12-10T07:04:50.062073Z",
-      "response_ms": 663
+      "last_checked_at": "2026-12-10T07:24:50.690860Z",
+      "response_ms": 670
     },
     {
       "id": "f451d0d7-7760-4cbc-bcc2-45df00bb9f69",
@@ -16,8 +16,8 @@
       "name": "CDN - Static Assets (DigitalOcean Spaces) ",
       "url": "https://resources.rzilient.tech/assets/images/rzilient_logo_large.png",
       "state": "up",
-      "last_checked_at": "2026-12-10T07:04:29.432269Z",
-      "response_ms": 155
+      "last_checked_at": "2026-12-10T07:24:31.186918Z",
+      "response_ms": 93
     },
     {
       "id": "9a54b566-d2c5-4d4a-b78b-002de23b3767",
@@ -25,8 +25,8 @@
       "name": "Inventory",
       "url": "https://api.rzilient.tech/inflow/companies/v1/getCompany",
       "state": "up",
-      "last_checked_at": "2026-12-10T07:05:01.379194Z",
-      "response_ms": 1676
+      "last_checked_at": "2026-12-10T07:20:01.470261Z",
+      "response_ms": 1758
     },
     {
       "id": "5bbc2f99-fe6c-4889-9e1b-6744cb20546f",
@@ -34,8 +34,8 @@
       "name": "SAML SSO",
       "url": "https://global.api.rzilient.tech/auth/saml/login",
       "state": "up",
-      "last_checked_at": "2026-12-10T07:00:21.929163Z",
-      "response_ms": 602
+      "last_checked_at": "2026-12-10T07:15:23.308294Z",
+      "response_ms": 580
     },
     {
       "id": "4aa545e7-5515-4821-b15d-c9aeb927f9e3",
@@ -44,7 +44,7 @@
       "url": "https://eu.api.rzilient.tech/up",
       "state": "down",
       "last_checked_at": "2026-12-02T21:28:29.115139Z",
-      "response_ms": 460
+      "response_ms": 546
     },
     {
       "id": "cc8d5904-73f4-4692-8e6d-0fc29dd0f232",
@@ -52,8 +52,8 @@
       "name": "Rzilient Platform",
       "url": "https://join.rzilient.club",
       "state": "up",
-      "last_checked_at": "2026-12-10T07:00:27.698812Z",
-      "response_ms": 224
+      "last_checked_at": "2026-12-10T07:15:29.208855Z",
+      "response_ms": 371
     }
   ],
   "outages": [
