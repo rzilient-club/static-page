@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Browser extension privacy policy – _rzilient Shadow-IT Discovery</title>
+  <meta name="description" content="Privacy policy of the _rzilient Shadow-IT Discovery browser extension." />
+  <link rel="stylesheet" href="css/privacy-policy.css" />
+</head>
+<body>
+  <main class="legal-page">
+    <article class="legal-card">
+      <header class="legal-header">
+        <p class="kicker"><span class="badge">_rzilient</span> <span class="badge">Browser extension</span></p>
+        <h1>Browser extension privacy policy</h1>
+        <p class="updated-at">Last updated: 2026-12-10</p>
+
+        <nav class="toc" aria-label="Table of contents">
+          <strong>Table of contents</strong>
+          <ol>
+            <li><a href="#what-it-is">What this extension is</a></li>
+            <li><a href="#data-collected">What data this extension collects</a></li>
+            <li><a href="#data-use">How this data is used</a></li>
+            <li><a href="#access">Who can see this data</a></li>
+            <li><a href="#retention">How long this data is kept</a></li>
+            <li><a href="#stop-collection">How to stop collection</a></li>
+            <li><a href="#changes">Changes to this policy</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ol>
+        </nav>
+      </header>
+
+      <section id="what-it-is">
+        <h2>What this extension is</h2>
+        <p>
+          _rzilient Shadow-IT Discovery is a browser extension that an organisation's IT or security
+          team deploys to the computers it manages, through their device management system (MDM). It is
+          never installed by an individual user from the Chrome Web Store directly for personal use, and
+          it does nothing unless that organisation's MDM policy turns it on.
+        </p>
+      </section>
+
+      <section id="data-collected">
+        <h2>What data this extension collects</h2>
+        <p>
+          For each top-level, non-private browser tab navigation to a public <code>http</code>/<code>https</code>
+          website, the extension records only:
+        </p>
+        <ul>
+          <li>The <strong>hostname</strong> of the site (e.g. <code>app.slack.com</code>) — never the
+            full URL, path, query string, or page content.</li>
+          <li>A <strong>count</strong> of how many times that hostname was opened that day (UTC), and
+            the <strong>first and last time</strong> it was opened that day.</li>
+        </ul>
+        <p>
+          It does not collect page titles, page content, form input, keystrokes, search queries,
+          cookies, credentials, browsing history, bookmarks, or downloads, and it never runs in
+          Incognito/InPrivate windows.
+        </p>
+        <p>In addition, the organisation's MDM policy supplies:</p>
+        <ul>
+          <li>This device's <strong>serial number</strong>.</li>
+          <li>Optionally, the <strong>work email address</strong> of the employee using the device,
+            used only if the device serial does not resolve to a known employee.</li>
+        </ul>
+      </section>
+
+      <section id="data-use">
+        <h2>How this data is used</h2>
+        <p>
+          The organisation that deployed this extension uses the aggregated, per-hostname counts to
+          build an inventory of SaaS applications in use across its fleet (so-called "shadow IT"), for
+          software license management and security review. It is not used, and the data collected cannot
+          be used, to monitor an individual employee's productivity or the order their sites were
+          visited in within a day: only a count and a day's first/last-seen time are kept per hostname,
+          never a sequence or timestamp for each individual visit. The first/last-seen times do reveal a
+          rough daily activity window for a hostname (e.g. "between 9am and 6pm"), not a precise
+          visit-by-visit timeline.
+        </p>
+      </section>
+
+      <section id="access">
+        <h2>Who can see this data</h2>
+        <p>
+          Only the deploying organisation's own personnel with the appropriate access in their _rzilient
+          account (owner, manager, or admin roles) can see the data collected from their own fleet.
+          _rzilient does not sell, rent, or share this data with third parties, and does not use it to
+          serve ads or to build any profile that leaves the deploying organisation's own account.
+        </p>
+      </section>
+
+      <section id="retention">
+        <h2>How long this data is kept</h2>
+        <ul>
+          <li><strong>On the device:</strong> unsent daily counts are kept locally for 14 days, then deleted — within
+            about a day of that, even if they could not be delivered, as long as the device is turned on
+            and running (cleanup runs on a daily check, not continuously, and cannot run at all while
+            the device is off, asleep, or Chrome is closed — a day overdue for deletion then simply
+            waits until the device and Chrome are next running). Once the server acknowledges a day's
+            counts, they are deleted from the device immediately.</li>
+          <li><strong>On _rzilient's servers:</strong> raw daily hostname rows are kept for 100 days, then deleted.</li>
+        </ul>
+      </section>
+
+      <section id="stop-collection">
+        <h2>How to stop collection</h2>
+        <p>
+          Collection is controlled entirely by the deploying organisation's MDM policy. An individual
+          user cannot turn the extension on or configure it. If the organisation disables the policy or
+          removes the extension, all data the extension is holding locally is erased immediately.
+          Employees should direct any request to stop collection, or to see what is held about their
+          device, to their own IT or security team, who can also reach _rzilient support on their behalf.
+        </p>
+      </section>
+
+      <section id="changes">
+        <h2>Changes to this policy</h2>
+        <p>
+          <strong>Not yet decided — left as in the reviewed draft, not invented for this page:</strong>
+          Describe how updates to this policy will be notified — e.g. a version history on this page, or
+          via the organisation's IT team. This is the one section still open before this page is
+          considered final; everything else on this page is the reviewed policy text.
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <ul>
+          <li>Email: <a href="mailto:eduard@rzilient.club">eduard@rzilient.club</a></li>
+        </ul>
+      </section>
+
+      <p class="footer">
+        _rzilient Shadow-IT Discovery — this page is the privacy policy referenced from the extension's
+        Chrome Web Store listing.
+      </p>
+    </article>
+  </main>
+</body>
+</html>

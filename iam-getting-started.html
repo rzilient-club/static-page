@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Getting started with the IAM add-on — _rzilient.tech</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A step-by-step guide to getting started with the _rzilient IAM add-on (Applications): what your Entra administrator and your Owner do, and how you use it day to day.">
+    <link rel="icon" type="image/x-icon" href="https://resources.rzilient.tech/assets/images/rzilient-sidebar-small-logo-lime.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/vpn-section.css">
+    <link rel="stylesheet" href="css/pulzar.css">
+    <link rel="stylesheet" href="css/mcp.css">
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<div class="page">
+
+    <!-- Nav -->
+    <nav>
+        <a class="nav-logo" href="/">
+            <img src="https://resources.rzilient.tech/assets/images/rzilient-sidebar-small-logo-lime.svg" alt="_rzilient">
+            <span>_rzilient<span class="tech">.tech</span></span>
+        </a>
+        <div class="nav-links">
+            <a class="nav-link" href="/">Home</a>
+            <a class="nav-link" href="/docs/">API Docs</a>
+            <a class="nav-link" href="https://developers.rzilient.tech" target="_blank">Developers</a>
+            <a class="nav-link" href="status.html">Status</a>
+            <a class="nav-link primary" href="https://www.rzilient.club/en/demo" target="_blank">Book a Demo →</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="vpn-hero">
+        <div class="vpn-hero-badge">
+            <span class="dot"></span>
+            For _rzilient Clients
+        </div>
+        <h1>_get started with<br><span class="accent">the iam add-on</span></h1>
+        <p class="vpn-hero-sub">
+            A short step-by-step guide to the IAM add-on, which appears as "Applications" in your _rzilient dashboard: who does what, in which order, and what you see along the way. For the full technical setup, see <a href="iam.html">the IAM add-on setup page</a>.
+        </p>
+        <div class="vpn-hero-bar">
+            <span class="vpn-proto">IAM</span>
+            <span class="vpn-endpoint">Microsoft Entra · _rzilient dashboard</span>
+            <span class="vpn-subnet">Step by step</span>
+        </div>
+    </section>
+
+    <!-- Before you start -->
+    <section class="vpn-specs reveal">
+        <p class="section-label">Before you start</p>
+        <h2 class="section-title">_before_you_start</h2>
+        <p class="section-desc">Three things need to be in place first.</p>
+        <div class="spec-card">
+            <ol class="spec-list" style="list-style: decimal; padding-left: 22px;">
+                <li>The IAM add-on is <strong>agreed with _rzilient</strong> for your company.</li>
+                <li>Your company has a <strong>live Microsoft Intune / Entra connection</strong> on _rzilient. The add-on reads everything through that connection and has no connection of its own. Without it there are no applications, no granting or revoking of access, and no licence removal.</li>
+                <li><strong>_rzilient enables the add-on</strong> for your company. Your Owner then switches it on in the dashboard (Part 2).</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Part 1: Entra admin -->
+    <section class="vpn-specs reveal">
+        <p class="section-label">Part 1 · Your Entra administrator</p>
+        <h2 class="section-title">_permissions_and_admin_consent</h2>
+        <p class="section-desc">Done in Microsoft Entra by an administrator who can grant admin consent, on the same app registration you already use for Intune.</p>
+        <div class="spec-card">
+            <ol class="spec-list" style="list-style: decimal; padding-left: 22px;">
+                <li>Open the <strong>_rzilient app registration</strong>, then <strong>API permissions</strong> &gt; <strong>Add a permission</strong> &gt; <strong>Microsoft Graph</strong> &gt; <strong>Application permissions</strong>.</li>
+                <li>Add the permissions you want. Each one has a single purpose:
+                    <ul>
+                        <li><strong>User.Read.All</strong> (already there for Intune): matches each Entra account to one of your employees.</li>
+                        <li><strong>Application.Read.All</strong>: lists your company's applications and who is assigned to each. Without it the Catalogue stays empty.</li>
+                        <li><strong>AuditLog.Read.All</strong>: fills in "Last used" from your sign-in logs. This also needs an Entra ID P1 or P2 licence; without one, only this column stays empty.</li>
+                        <li><strong>AppRoleAssignment.ReadWrite.All</strong> (write): grants and removes access on applications that use app roles.</li>
+                        <li><strong>GroupMember.ReadWrite.All</strong> (write): grants and removes access on applications that use group membership.</li>
+                        <li><strong>LicenseAssignment.ReadWrite.All</strong> (write): removes a leaver's Microsoft 365 licences. It is never used to assign one.</li>
+                    </ul>
+                </li>
+                <li>The three read permissions are enough to see your applications. Each write permission is optional: without it, only the matching action fails.</li>
+                <li>Click <strong>Grant admin consent for &lt;your tenant&gt;</strong> and confirm. Each permission should then read "Granted". Allow about 30 minutes for this to reach _rzilient.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Part 2: owner in the dashboard -->
+    <section class="vpn-specs reveal">
+        <p class="section-label">Part 2 · Your Owner, in the _rzilient dashboard</p>
+        <h2 class="section-title">_switch_it_on</h2>
+        <p class="section-desc">Done by an Owner of your company.</p>
+        <div class="spec-card">
+            <ol class="spec-list" style="list-style: decimal; padding-left: 22px;">
+                <li>Open <strong>Settings</strong>, then <strong>IAM add-on</strong>.</li>
+                <li>Turn on the <strong>IAM add-on</strong> switch. Only an Owner sees this screen; managers, admins and employees do not.</li>
+                <li>In the same screen, which appears once the switch is on, choose how often an access review opens: <strong>Every quarter</strong>, <strong>Every six months</strong>, or leave the default, <strong>Never</strong>, if you do not want scheduled reviews.</li>
+                <li>Wait for the <strong>first nightly sync</strong>. Until it has run, Owners, Managers and Admins who look after only your company see a new <strong>Applications</strong> menu with Catalogue, Access reviews and App requests, and the Catalogue shows "Waiting for the first sync". If a Microsoft permission is missing, it shows a warning naming each one and what it unlocks. If there is no Microsoft connection at all, it shows "Connect Microsoft Entra".</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Part 3: day to day -->
+    <section class="vpn-specs reveal">
+        <p class="section-label">Part 3 · Day to day</p>
+        <h2 class="section-title">_day_to_day</h2>
+        <p class="section-desc">Once the first sync has run. "Your managers" below means Owners, Managers and Admins who look after only your company.</p>
+
+        <div class="specs-grid">
+            <div class="spec-card">
+                <h4>Catalogue</h4>
+                <ol class="spec-list" style="list-style: decimal; padding-left: 22px;">
+                    <li>Your managers open <strong>Applications</strong> &gt; <strong>Catalogue</strong>. Every Entra application is listed with its users, seats used and paid, unused seats, monthly cost and when it was last seen.</li>
+                    <li>Open an application to see who holds a seat and when they last used it.</li>
+                    <li>Accounts that match no employee are listed under <strong>"Accounts with no employee"</strong>.</li>
+                    <li>The sync fills in each application's name and logo. Seats paid and monthly cost show "Unknown" until they are known.</li>
+                </ol>
+            </div>
+
+            <div class="spec-card">
+                <h4>Unused seats</h4>
+                <ol class="spec-list" style="list-style: decimal; padding-left: 22px;">
+                    <li>Unused licences appear in the <strong>Unused seats</strong> column of the Catalogue.</li>
+                    <li>The column stays empty until the paid seat count for that application is known.</li>
+                </ol>
+            </div>
+
+            <div class="spec-card">
+                <h4>App requests and approval</h4>
+                <ol class="spec-list" style="list-style: decimal; padding-left: 22px;">
+                    <li>Any employee of your company chooses <strong>Request an app</strong> in the menu, next to My devices, picks an application, gives a reason and sends it. Nothing changes in Entra at this stage.</li>
+                    <li>Your managers open <strong>Applications</strong> &gt; <strong>App requests</strong> and find it under <strong>"Waiting for an answer"</strong>.</li>
+                    <li>They <strong>Approve</strong> it, choosing the app role or group to grant, or <strong>Deny</strong> it. Approving writes the access into Entra.</li>
+                    <li>The employee sees the result on their own screen.</li>
+                </ol>
+            </div>
+
+            <div class="spec-card">
+                <h4>Access reviews</h4>
+                <ol class="spec-list" style="list-style: decimal; padding-left: 22px;">
+                    <li>With a schedule set, the nightly run opens a review listing each person and each application they can use. Your managers find it under <strong>Applications</strong> &gt; <strong>Access reviews</strong>.</li>
+                    <li>Reviewers mark each access <strong>Keep</strong> or <strong>Remove</strong>, one at a time or in bulk.</li>
+                    <li><strong>Remove</strong> takes the access away in Entra, after a confirmation dialog.</li>
+                    <li>A CSV of the review can be downloaded.</li>
+                    <li>While decisions are pending, every manager of your company gets a reminder email 7 days and 1 day before the close date.</li>
+                </ol>
+            </div>
+
+            <div class="spec-card">
+                <h4>Granting and revoking access</h4>
+                <ol class="spec-list" style="list-style: decimal; padding-left: 22px;">
+                    <li>Access is granted by <strong>approving an app request</strong>.</li>
+                    <li>Access is revoked by <strong>choosing Remove in an access review</strong>.</li>
+                    <li>Either can also be done through the <a href="mcp.html">_rzilient AI assistant</a>, which asks for your confirmation first.</li>
+                    <li>This works only for applications that come from Microsoft Entra.</li>
+                </ol>
+            </div>
+
+            <div class="spec-card">
+                <h4>Licence removal when someone leaves</h4>
+                <ol class="spec-list" style="list-style: decimal; padding-left: 22px;">
+                    <li>Nobody has to act: when an employee's offboarding completes, their Microsoft 365 licences are removed.</li>
+                    <li>A nightly check also catches leavers whose offboarding was already complete.</li>
+                    <li>This needs <strong>LicenseAssignment.ReadWrite.All</strong>. Without it, the offboarding still completes and the licence stays.</li>
+                </ol>
+            </div>
+        </div>
+
+        <ul class="guarantees" style="margin-top: 40px;">
+            <li><span><strong>Browser extension: coming soon.</strong> It will find applications nobody registered in Entra.</span></li>
+        </ul>
+    </section>
+
+    <!-- Switching it off -->
+    <section class="services reveal">
+        <p class="section-label">Switching it off</p>
+        <h2 class="section-title">_switching_it_off</h2>
+        <p class="section-desc">From the add-on alone to the whole Microsoft connection.</p>
+        <div class="spec-card">
+            <ol class="spec-list" style="list-style: decimal; padding-left: 22px;">
+                <li>An Owner turns off the switch in <strong>Settings</strong> &gt; <strong>IAM add-on</strong>. The Applications menu, the nightly jobs and licence removal on offboarding all stop.</li>
+                <li>Your IT team can instead remove a Graph permission in Entra, which stops only the feature that needs it.</li>
+                <li>Disconnecting Microsoft Intune stops everything, device sync included.</li>
+                <li>Data already synced is not deleted in any of these cases.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="vpn-cta-section reveal">
+        <p class="section-label">Need the details?</p>
+        <h2 class="section-title">_full_technical_setup</h2>
+        <p class="section-desc">Every permission, what the add-on reads, writes and stores, and troubleshooting.</p>
+
+        <div class="vpn-cta-buttons">
+            <a class="vpn-btn vpn-btn-primary" href="iam.html">
+                IAM add-on setup <span class="vpn-arrow">→</span>
+            </a>
+            <a class="vpn-btn vpn-btn-secondary" href="https://join.rzilient.club" target="_blank" rel="noopener noreferrer">
+                Open the platform <span class="vpn-arrow">→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-left">
+            &copy; _rzilient | <span id="year"></span> &middot; _rzilient group — Paris, France
+        </div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/docs/">API Docs</a>
+            <a href="status.html">Status</a>
+            <a href="/terms-of-service-en.html">Terms</a>
+            <a href="/privacy-policy-en.html">Privacy</a>
+        </div>
+    </footer>
+
+</div>
+
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
