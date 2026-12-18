@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-18T00:48:07Z",
+  "fetched_at": "2026-12-18T01:02:24Z",
   "sites": [
     {
       "id": "5bbc2f99-fe6c-4889-9e1b-6744cb20546f",
@@ -7,7 +7,7 @@
       "name": "SAML SSO",
       "url": "https://global.api.rzilient.tech/auth/saml/login",
       "state": "up",
-      "last_checked_at": "2026-12-18T00:45:22.537606Z",
+      "last_checked_at": "2026-12-18T01:00:22.295970Z",
       "response_ms": 631
     },
     {
@@ -16,8 +16,8 @@
       "name": "Global API v2",
       "url": "https://global.api.rzilient.tech/up",
       "state": "up",
-      "last_checked_at": "2026-12-18T00:44:50.172957Z",
-      "response_ms": 631
+      "last_checked_at": "2026-12-18T00:59:49.812969Z",
+      "response_ms": 509
     },
     {
       "id": "f451d0d7-7760-4cbc-bcc2-45df00bb9f69",
@@ -25,8 +25,8 @@
       "name": "CDN - Static Assets (DigitalOcean Spaces) ",
       "url": "https://resources.rzilient.tech/assets/images/rzilient_logo_large.png",
       "state": "up",
-      "last_checked_at": "2026-12-18T00:44:31.218143Z",
-      "response_ms": 266
+      "last_checked_at": "2026-12-18T00:59:29.740547Z",
+      "response_ms": 141
     },
     {
       "id": "9a54b566-d2c5-4d4a-b78b-002de23b3767",
@@ -34,8 +34,8 @@
       "name": "Inventory",
       "url": "https://api.rzilient.tech/inflow/companies/v1/getCompany",
       "state": "up",
-      "last_checked_at": "2026-12-18T00:35:00.852975Z",
-      "response_ms": 1319
+      "last_checked_at": "2026-12-18T00:50:00.690570Z",
+      "response_ms": 1589
     },
     {
       "id": "4aa545e7-5515-4821-b15d-c9aeb927f9e3",
@@ -44,7 +44,7 @@
       "url": "https://eu.api.rzilient.tech/up",
       "state": "down",
       "last_checked_at": "2026-12-02T21:28:29.115139Z",
-      "response_ms": 493
+      "response_ms": 390
     },
     {
       "id": "cc8d5904-73f4-4692-8e6d-0fc29dd0f232",
@@ -52,8 +52,8 @@
       "name": "Rzilient Platform",
       "url": "https://join.rzilient.club",
       "state": "up",
-      "last_checked_at": "2026-12-18T00:45:30.011046Z",
-      "response_ms": 188
+      "last_checked_at": "2026-12-18T01:00:29.560972Z",
+      "response_ms": 419
     }
   ],
   "outages": [
