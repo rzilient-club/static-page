@@ -1,14 +1,14 @@
 {
-  "fetched_at": "2026-12-31T04:02:49Z",
+  "fetched_at": "2026-12-31T04:24:56Z",
   "sites": [
     {
-      "id": "c9fe2637-441b-499d-82d7-957cba183943",
+      "id": "5bbc2f99-fe6c-4889-9e1b-6744cb20546f",
       "projectId": 79525,
-      "name": "Global API v2",
-      "url": "https://global.api.rzilient.tech/up",
+      "name": "SAML SSO",
+      "url": "https://global.api.rzilient.tech/auth/saml/login",
       "state": "up",
-      "last_checked_at": "2026-12-31T03:58:07.575306Z",
-      "response_ms": 639
+      "last_checked_at": "2026-12-31T04:10:41.987171Z",
+      "response_ms": 449
     },
     {
       "id": "f451d0d7-7760-4cbc-bcc2-45df00bb9f69",
@@ -16,17 +16,17 @@
       "name": "CDN - Static Assets (DigitalOcean Spaces) ",
       "url": "https://resources.rzilient.tech/assets/images/rzilient_logo_large.png",
       "state": "up",
-      "last_checked_at": "2026-12-31T04:00:22.068306Z",
-      "response_ms": 185
+      "last_checked_at": "2026-12-31T04:20:22.279940Z",
+      "response_ms": 74
     },
     {
-      "id": "5bbc2f99-fe6c-4889-9e1b-6744cb20546f",
+      "id": "c9fe2637-441b-499d-82d7-957cba183943",
       "projectId": 79525,
-      "name": "SAML SSO",
-      "url": "https://global.api.rzilient.tech/auth/saml/login",
+      "name": "Global API v2",
+      "url": "https://global.api.rzilient.tech/up",
       "state": "up",
-      "last_checked_at": "2026-12-31T03:55:42.377712Z",
-      "response_ms": 313
+      "last_checked_at": "2026-12-31T04:23:06.827531Z",
+      "response_ms": 363
     },
     {
       "id": "9a54b566-d2c5-4d4a-b78b-002de23b3767",
@@ -34,8 +34,8 @@
       "name": "Inventory",
       "url": "https://api.rzilient.tech/inflow/companies/v1/getCompany",
       "state": "up",
-      "last_checked_at": "2026-12-31T03:49:52.446184Z",
-      "response_ms": 2273
+      "last_checked_at": "2026-12-31T04:19:53.679207Z",
+      "response_ms": 1994
     },
     {
       "id": "4aa545e7-5515-4821-b15d-c9aeb927f9e3",
@@ -44,7 +44,7 @@
       "url": "https://eu.api.rzilient.tech/up",
       "state": "down",
       "last_checked_at": "2026-12-02T21:28:29.115139Z",
-      "response_ms": 500
+      "response_ms": 306
     },
     {
       "id": "cc8d5904-73f4-4692-8e6d-0fc29dd0f232",
@@ -52,43 +52,11 @@
       "name": "Rzilient Platform",
       "url": "https://join.rzilient.club",
       "state": "up",
-      "last_checked_at": "2026-12-31T03:57:59.487047Z",
-      "response_ms": 408
+      "last_checked_at": "2026-12-31T04:13:00.172173Z",
+      "response_ms": 229
     }
   ],
   "outages": [
-    {
-      "site_id": "c9fe2637-441b-499d-82d7-957cba183943",
-      "site_name": "Global API v2",
-      "down_at": "2026-12-11T10:05:21.297079Z",
-      "up_at": "2026-12-11T10:09:49.917338Z",
-      "status": null,
-      "reason": "error making http request: Get \"https://global.api.rzilient.tech/up\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
-    },
-    {
-      "site_id": "c9fe2637-441b-499d-82d7-957cba183943",
-      "site_name": "Global API v2",
-      "down_at": "2026-12-10T09:55:20.168441Z",
-      "up_at": "2026-12-10T09:59:51.792515Z",
-      "status": null,
-      "reason": "error making http request: Get \"https://global.api.rzilient.tech/up\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
-    },
-    {
-      "site_id": "c9fe2637-441b-499d-82d7-957cba183943",
-      "site_name": "Global API v2",
-      "down_at": "2026-12-10T09:45:21.339533Z",
-      "up_at": "2026-12-10T09:49:50.015199Z",
-      "status": null,
-      "reason": "error making http request: Get \"https://global.api.rzilient.tech/up\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
-    },
-    {
-      "site_id": "f451d0d7-7760-4cbc-bcc2-45df00bb9f69",
-      "site_name": "CDN - Static Assets (DigitalOcean Spaces) ",
-      "down_at": null,
-      "up_at": null,
-      "status": null,
-      "reason": "Unknown"
-    },
     {
       "site_id": "5bbc2f99-fe6c-4889-9e1b-6744cb20546f",
       "site_name": "SAML SSO",
@@ -256,6 +224,38 @@
       "up_at": "2024-02-06T23:41:54.033206Z",
       "status": null,
       "reason": "Connection attempt timed out"
+    },
+    {
+      "site_id": "f451d0d7-7760-4cbc-bcc2-45df00bb9f69",
+      "site_name": "CDN - Static Assets (DigitalOcean Spaces) ",
+      "down_at": null,
+      "up_at": null,
+      "status": null,
+      "reason": "Unknown"
+    },
+    {
+      "site_id": "c9fe2637-441b-499d-82d7-957cba183943",
+      "site_name": "Global API v2",
+      "down_at": "2026-12-11T10:05:21.297079Z",
+      "up_at": "2026-12-11T10:09:49.917338Z",
+      "status": null,
+      "reason": "error making http request: Get \"https://global.api.rzilient.tech/up\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+    },
+    {
+      "site_id": "c9fe2637-441b-499d-82d7-957cba183943",
+      "site_name": "Global API v2",
+      "down_at": "2026-12-10T09:55:20.168441Z",
+      "up_at": "2026-12-10T09:59:51.792515Z",
+      "status": null,
+      "reason": "error making http request: Get \"https://global.api.rzilient.tech/up\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+    },
+    {
+      "site_id": "c9fe2637-441b-499d-82d7-957cba183943",
+      "site_name": "Global API v2",
+      "down_at": "2026-12-10T09:45:21.339533Z",
+      "up_at": "2026-12-10T09:49:50.015199Z",
+      "status": null,
+      "reason": "error making http request: Get \"https://global.api.rzilient.tech/up\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
     },
     {
       "site_id": "9a54b566-d2c5-4d4a-b78b-002de23b3767",
