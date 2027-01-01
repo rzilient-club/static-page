@@ -1,23 +1,23 @@
 {
-  "fetched_at": "2027-01-01T06:45:30Z",
+  "fetched_at": "2027-01-01T07:02:23Z",
   "sites": [
-    {
-      "id": "f451d0d7-7760-4cbc-bcc2-45df00bb9f69",
-      "projectId": 79525,
-      "name": "CDN - Static Assets (DigitalOcean Spaces) ",
-      "url": "https://resources.rzilient.tech/assets/images/rzilient_logo_large.png",
-      "state": "up",
-      "last_checked_at": "2027-01-01T06:45:22.139032Z",
-      "response_ms": 127
-    },
     {
       "id": "c9fe2637-441b-499d-82d7-957cba183943",
       "projectId": 79525,
       "name": "Global API v2",
       "url": "https://global.api.rzilient.tech/up",
       "state": "up",
-      "last_checked_at": "2027-01-01T06:43:07.201176Z",
-      "response_ms": 517
+      "last_checked_at": "2027-01-01T06:58:07.392877Z",
+      "response_ms": 650
+    },
+    {
+      "id": "f451d0d7-7760-4cbc-bcc2-45df00bb9f69",
+      "projectId": 79525,
+      "name": "CDN - Static Assets (DigitalOcean Spaces) ",
+      "url": "https://resources.rzilient.tech/assets/images/rzilient_logo_large.png",
+      "state": "up",
+      "last_checked_at": "2027-01-01T07:00:22.429076Z",
+      "response_ms": 101
     },
     {
       "id": "5bbc2f99-fe6c-4889-9e1b-6744cb20546f",
@@ -25,8 +25,8 @@
       "name": "SAML SSO",
       "url": "https://global.api.rzilient.tech/auth/saml/login",
       "state": "up",
-      "last_checked_at": "2027-01-01T06:40:42.437484Z",
-      "response_ms": 507
+      "last_checked_at": "2027-01-01T06:55:42.473664Z",
+      "response_ms": 549
     },
     {
       "id": "9a54b566-d2c5-4d4a-b78b-002de23b3767",
@@ -34,8 +34,8 @@
       "name": "Inventory",
       "url": "https://api.rzilient.tech/inflow/companies/v1/getCompany",
       "state": "up",
-      "last_checked_at": "2027-01-01T06:34:51.138816Z",
-      "response_ms": 724
+      "last_checked_at": "2027-01-01T06:49:50.714518Z",
+      "response_ms": 1971
     },
     {
       "id": "4aa545e7-5515-4821-b15d-c9aeb927f9e3",
@@ -44,7 +44,7 @@
       "url": "https://eu.api.rzilient.tech/up",
       "state": "down",
       "last_checked_at": "2026-12-02T21:28:29.115139Z",
-      "response_ms": 401
+      "response_ms": 539
     },
     {
       "id": "cc8d5904-73f4-4692-8e6d-0fc29dd0f232",
@@ -52,19 +52,11 @@
       "name": "Rzilient Platform",
       "url": "https://join.rzilient.club",
       "state": "up",
-      "last_checked_at": "2027-01-01T06:43:00.204015Z",
-      "response_ms": 370
+      "last_checked_at": "2027-01-01T06:57:59.433652Z",
+      "response_ms": 224
     }
   ],
   "outages": [
-    {
-      "site_id": "f451d0d7-7760-4cbc-bcc2-45df00bb9f69",
-      "site_name": "CDN - Static Assets (DigitalOcean Spaces) ",
-      "down_at": null,
-      "up_at": null,
-      "status": null,
-      "reason": "Unknown"
-    },
     {
       "site_id": "c9fe2637-441b-499d-82d7-957cba183943",
       "site_name": "Global API v2",
@@ -88,6 +80,14 @@
       "up_at": "2026-12-10T09:49:50.015199Z",
       "status": null,
       "reason": "error making http request: Get \"https://global.api.rzilient.tech/up\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+    },
+    {
+      "site_id": "f451d0d7-7760-4cbc-bcc2-45df00bb9f69",
+      "site_name": "CDN - Static Assets (DigitalOcean Spaces) ",
+      "down_at": null,
+      "up_at": null,
+      "status": null,
+      "reason": "Unknown"
     },
     {
       "site_id": "5bbc2f99-fe6c-4889-9e1b-6744cb20546f",
